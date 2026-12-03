@@ -258,7 +258,8 @@
         try { tg.setHeaderColor("#15131f"); tg.setBackgroundColor("#15131f"); } catch (_) {}
         const previewUser = tg.initDataUnsafe?.user;
         if (previewUser) {
-          $("player-name").textContent = [previewUser.first_name, previewUser.last_name].filter(Boolean).join(" ") || previewUser.username || "Игрок";
+          // Не показываем Telegram-имя как временную замену ника из FACEIT-бота.
+          // Имя игрока появится только после успешного ответа /api/me.
           $("player-id").textContent = previewUser.username ? "@" + previewUser.username : "Telegram";
         }
       } else {
