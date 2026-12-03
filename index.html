@@ -306,7 +306,13 @@
         left.append(title, detail);
         const right = document.createElement("div");
         right.className = "rowvalue " + (item.elo_change > 0 ? "positive" : item.elo_change < 0 ? "negative" : "");
-        right.textContent = item.result === "cancelled" ? "—" : (item.elo_change > 0 ? "+" : "") + item.elo_change + " elo";
+        right.textContent = item.result === "cancelled"
+          ? "—"
+          : item.award
+            ? item.award
+            : Number.isFinite(item.elo_change)
+              ? (item.elo_change > 0 ? "+" : "") + item.elo_change + " elo"
+              : "—";
         card.append(left, right);
         return card;
       }
@@ -343,7 +349,10 @@
         if (!apiBase) throw new Error("API_NOT_CONFIGURED");
         if (!tg?.initData) throw new Error("OPEN_IN_TELEGRAM");
         const response = await fetch(apiBase + path, {
-          headers: { "Authorization": "tma " + tg.initData, "Accept": "application/json" },
+          headers: {
+            "X-Telegram-Init-Data": tg.initData,
+            "Accept": "application/json"
+          },
           cache: "no-store"
         });
         const data = await response.json().catch(() => ({}));
@@ -357,11 +366,11 @@
 
       function showApiError(error) {
         if (error.message === "API_NOT_CONFIGURED") {
-          status.textContent = "Осталось указать адрес Render API.";
+          status.textContent = "Не указан адрес VORTEX API.";
         } else if (error.message === "OPEN_IN_TELEGRAM") {
           status.textContent = "Открой Mini App через Telegram.";
         } else if (error.status === 404) {
-          status.textContent = "Аккаунт не зарегистрирован в FACEIT-боте.";
+          status.textContent = "Аккаунт не зарегистрирован в BS VORTEX.";
           $("player-name").textContent = "Нет регистрации";
         } else if (error.status === 403) {
           status.textContent = "Доступ к FACEIT ограничен.";
@@ -466,17 +475,40 @@
 
       async function loadProfile() {
         try {
-          const data = await api("/api/me");
-          const p = data.profile;
+          const data = await api("/api/v1/me");
+          const player = data.player || {};
+          const rating = data.primary_rating || {};
+          const stats = data.stats || {};
+          const rank = rating.rank || {};
+
+          const p = {
+            nickname: player.bs_nickname || player.display_name || player.username || "Игрок",
+            faceit_id: player.bs_id,
+            elo: rating.elo ?? 1000,
+            wins: stats.wins ?? 0,
+            losses: stats.losses ?? 0,
+            matches: stats.games ?? 0,
+            win_rate: stats.win_rate ?? 0,
+            level: rank.level,
+            avatar: data.telegram?.photo_url
+          };
+
           $("player-name").textContent = p.nickname;
-          $("player-id").textContent = p.faceit_id ? "FACEIT ID: " + p.faceit_id : "";
+          $("player-id").textContent = p.faceit_id ? "BS ID: " + p.faceit_id : "";
           $("faceit-id").textContent = "PLAYER";
           $("wins").textContent = p.wins;
           $("winrate").textContent = p.win_rate + "%";
           applyVortexProfile(p);
-          renderActive($("active-duel"), data.active_match);
-          renderHistory($("recent-matches"), data.recent_matches);
-          status.textContent = "Данные синхронизированы с FACEIT.";
+
+          const recent = (data.recent_matches || []).map(item => ({
+            match_id: item.id,
+            result: item.result,
+            opponent: "—",
+            score: item.score,
+            elo_change: null
+          }));
+          renderHistory($("recent-matches"), recent);
+          status.textContent = "Данные синхронизированы с BS VORTEX.";
           setConnectionState(true);
         } catch (error) {
           setConnectionState(false);
@@ -490,7 +522,7 @@
         if (matchesLoaded || matchesLoading) return;
         matchesLoading = true;
         try {
-          const data = await api("/api/matches");
+          const data = await api("/api/v1/matches");
           renderActive($("matches-active"), data.active);
           renderHistory($("matches-history"), data.history);
           matchesLoaded = true;
@@ -507,7 +539,7 @@
         if (ratingLoaded || ratingLoading) return;
         ratingLoading = true;
         try {
-          const data = await api("/api/leaderboard");
+          const data = await api("/api/v1/leaderboard");
           $("my-place").replaceChildren();
           const strong = document.createElement("strong");
           strong.textContent = data.my_place ? "ТВОЯ ПОЗИЦИЯ: #" + data.my_place : "ТВОЯ ПОЗИЦИЯ: —";
