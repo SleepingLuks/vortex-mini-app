@@ -57,7 +57,7 @@
     .ring .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(var(--lcr),.16),rgba(22,10,22,.92) 72%);box-shadow:0 0 calc(var(--rs)*.26) rgba(var(--lcr),.36),inset 0 0 calc(var(--rs)*.18) rgba(var(--lcr),.34)}
     .ring .track,.ring .arc,.ring .arcglow{position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - var(--rt) - 1px),#000 calc(100% - var(--rt)),#000 calc(100% - 1px),transparent 100%);mask:radial-gradient(circle closest-side,transparent calc(100% - var(--rt) - 1px),#000 calc(100% - var(--rt)),#000 calc(100% - 1px),transparent 100%)}
     .ring .track{background:rgba(var(--lcr),.2)}
-    .ring .arcglow{background:conic-gradient(from 180deg,transparent 0deg,transparent var(--s),var(--lc) calc(var(--s) + 14deg),transparent calc(var(--s) + 19deg),transparent 360deg);filter:blur(calc(var(--rs)*.055));opacity:.9;transform:scale(1.02)}
+    .ring .arcglow{background:conic-gradient(from 180deg,transparent 0deg,transparent var(--s),var(--lc) calc(var(--s) + 14deg),transparent calc(var(--s) + 19deg),transparent 360deg);filter:blur(calc(var(--rs)*.11));opacity:1;transform:scale(1.04)}
     .ring .arc{background:conic-gradient(from 180deg,transparent 0deg,transparent var(--s),transparent calc(var(--s) + 1deg),var(--lc) calc(var(--s) + 15deg),var(--lc) calc(var(--a) - var(--e)),transparent calc(var(--a) - var(--e)),transparent 360deg)}
     .ring .num{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rs)*.36);color:var(--lc);text-shadow:0 0 calc(var(--rs)*.12) rgba(var(--lcr),.65)}
     .lvl{font-weight:800;font-size:12px;letter-spacing:.02em;color:var(--lc)}
