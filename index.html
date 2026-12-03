@@ -31,14 +31,14 @@ header{position:relative;isolation:isolate;overflow:hidden;display:flex;align-it
 
 .profile-main{min-width:0;position:relative}.profile-label{font-size:12px;font-weight:800;letter-spacing:.16em;color:#9b8ba9;margin-bottom:9px}
 .player{font-size:clamp(24px,3.8vw,42px);font-weight:900;letter-spacing:-.04em;overflow-wrap:anywhere;margin:0 0 8px}
-.elo-pill{--level-color:#9a9da8;display:inline-flex;align-items:center;gap:8px;border:1px solid color-mix(in srgb,var(--level-color) 38%,transparent);border-radius:99px;padding:5px 18px;color:var(--level-color);font-size:clamp(20px,2.5vw,30px);font-weight:900;background:rgba(85,48,117,.18);text-shadow:none}.elo-gradient{background:linear-gradient(100deg,color-mix(in srgb,var(--level-color) 58%,#fff) 0%,var(--level-color) 52%,color-mix(in srgb,var(--level-color) 68%,#fff) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--level-color) 34%,transparent))}
+.elo-pill{--level-color:#9a9da8;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(154,114,210,.38);border-radius:99px;padding:5px 18px;color:#9a72d2;font-size:clamp(20px,2.5vw,30px);font-weight:900;background:rgba(85,48,117,.18);text-shadow:none}.elo-gradient{background:linear-gradient(100deg,#9a72d2 0%,color-mix(in srgb,#9a72d2 42%,var(--level-color)) 48%,var(--level-color) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--level-color) 24%,transparent))}.elo-label{background:none;color:#9a72d2;-webkit-text-fill-color:#9a72d2;filter:none}
 .progress-level-row{grid-column:2;display:flex;align-items:center;gap:24px;margin-top:24px;min-width:0}.progress-area{transform:none}
 .progress-area{flex:1;min-width:0}
 .progress-label{display:flex;justify-content:flex-start;gap:12px;margin:0 0 8px;color:#aaa0b8;font-size:clamp(12px,1.5vw,17px);font-weight:800;letter-spacing:.025em}.progress-label #progress-value{display:none}
-.progress-track{height:17px;border:2px solid var(--level-color,#9a70b5);border-radius:99px;padding:3px;background:#120f20;box-shadow:0 0 12px color-mix(in srgb,var(--level-color,#9a70b5) 28%,transparent)}
-.progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--level-color,#9a9da8) 52%,#30223f),var(--level-color,#9a9da8));box-shadow:0 0 10px color-mix(in srgb,var(--level-color,#9a9da8) 36%,transparent)}
+.progress-track{height:17px;border:2px solid #9a72d2;border-radius:99px;padding:3px;background:#120f20;box-shadow:0 0 12px rgba(154,114,210,.28)}
+.progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#9a72d2 0%,color-mix(in srgb,#9a72d2 42%,var(--level-color,#9a9da8)) 48%,var(--level-color,#9a9da8) 100%);box-shadow:0 0 10px rgba(154,114,210,.3)}
 .level-box{position:relative;display:flex;flex:0 0 148px;flex-direction:column;align-items:center;justify-content:center;gap:7px}
-.level-ring{--level-color:#9a9da8;--level-glow:rgba(154,157,168,.32);width:142px;height:142px;border-radius:50%;display:grid;place-items:center;position:relative;isolation:isolate;filter:drop-shadow(0 0 13px var(--level-glow)) drop-shadow(0 0 27px color-mix(in srgb,var(--level-color) 24%,transparent))}.level-ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.level-ring .ring-track{fill:none;stroke:var(--level-color);stroke-width:10;opacity:.22}.level-ring .ring-track-inner{fill:none;stroke:rgba(175,151,198,.12);stroke-width:1.5}.level-ring .ring-progress{fill:none;stroke:var(--level-color);stroke-width:10;stroke-linecap:round;filter:drop-shadow(0 0 4px var(--level-color)) drop-shadow(0 0 9px var(--level-glow))}.level-ring .ring-fade{opacity:var(--fade-opacity);filter:drop-shadow(0 0 3px var(--level-color))}.level-ring:before{content:"";position:absolute;inset:15px;border-radius:50%;background:radial-gradient(circle at 48% 34%,#382b48 0%,#211a30 48%,#171321 100%);border:1px solid rgba(190,155,215,.16);box-shadow:inset 0 2px 8px rgba(255,255,255,.045),inset 0 -8px 20px rgba(0,0,0,.28),0 0 0 5px rgba(20,15,31,.62);z-index:-1}.level-ring:after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(206,180,230,.13);box-shadow:0 0 0 1px rgba(0,0,0,.16)}.level-ring strong{position:relative;font-size:42px;font-weight:800;line-height:1;color:var(--level-color);text-shadow:0 0 7px var(--level-glow),0 0 18px var(--level-glow);letter-spacing:-.04em}
+.level-ring{--level-color:#9a72d2;--level-glow:rgba(154,114,210,.32);width:142px;height:142px;border-radius:50%;display:grid;place-items:center;position:relative;isolation:isolate;filter:drop-shadow(0 0 13px var(--level-glow)) drop-shadow(0 0 27px color-mix(in srgb,var(--level-color) 24%,transparent))}.level-ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.level-ring .ring-track{fill:none;stroke:var(--level-color);stroke-width:10;opacity:.22}.level-ring .ring-track-inner{fill:none;stroke:rgba(175,151,198,.12);stroke-width:1.5}.level-ring .ring-progress{fill:none;stroke:var(--level-color);stroke-width:10;stroke-linecap:round;filter:drop-shadow(0 0 4px var(--level-color)) drop-shadow(0 0 9px var(--level-glow))}.level-ring .ring-fade{opacity:var(--fade-opacity);filter:drop-shadow(0 0 3px var(--level-color))}.level-ring:before{content:"";position:absolute;inset:15px;border-radius:50%;background:radial-gradient(circle at 48% 34%,#382b48 0%,#211a30 48%,#171321 100%);border:1px solid rgba(190,155,215,.16);box-shadow:inset 0 2px 8px rgba(255,255,255,.045),inset 0 -8px 20px rgba(0,0,0,.28),0 0 0 5px rgba(20,15,31,.62);z-index:-1}.level-ring:after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(206,180,230,.13);box-shadow:0 0 0 1px rgba(0,0,0,.16)}.level-ring strong{position:relative;font-size:42px;font-weight:800;line-height:1;color:var(--level-color);text-shadow:0 0 7px var(--level-glow),0 0 18px var(--level-glow);letter-spacing:-.04em}
 .level-ring[data-level="1"]{--level-color:#9a9da8;--level-glow:rgba(154,157,168,.32)}
 .level-ring[data-level="2"]{--level-color:#69bd78;--level-glow:rgba(105,189,120,.34)}
 .level-ring[data-level="3"]{--level-color:#52c7a5;--level-glow:rgba(82,199,165,.34)}
@@ -48,7 +48,7 @@ header{position:relative;isolation:isolate;overflow:hidden;display:flex;align-it
 .level-ring[data-level="7"]{--level-color:#9870df;--level-glow:rgba(152,112,223,.38)}
 .level-ring[data-level="8"]{--level-color:#bd69ce;--level-glow:rgba(189,105,206,.38)}
 .level-ring[data-level="9"]{--level-color:#e17b55;--level-glow:rgba(225,123,85,.38)}
-.level-ring[data-level="10"]{--level-color:#f04455;--level-glow:rgba(240,68,85,.46)}
+.level-ring[data-level="10"]{--level-color:#f04455;--level-glow:rgba(240,68,85,.46)}.level-ring[data-loading="true"]{visibility:hidden}
 
 .level-caption{font-size:22px;font-weight:900;color:var(--level-color);letter-spacing:.03em}
 .level-sub{font-size:11px;font-weight:800;color:#9c91a9}
@@ -127,7 +127,7 @@ button.navitem{font-family:inherit;cursor:pointer}
             <div class="progress-track" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
           </div>
           <div class="level-box">
-            <div class="level-ring" id="level-ring" aria-label="Уровень игрока"><svg viewBox="0 0 160 160" aria-hidden="true">
+            <div class="level-ring" id="level-ring" data-loading="true" aria-label="Уровень игрока"><svg viewBox="0 0 160 160" aria-hidden="true">
               <defs>
                 <filter id="level-haze" x="-45%" y="-45%" width="190%" height="190%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.2"/></filter>
                 <filter id="level-soft" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.8"/></filter>
@@ -321,12 +321,11 @@ button.navitem{font-family:inherit;cursor:pointer}
           $("level-ring").dataset.level = String(level);
           const levelColor = getComputedStyle($("level-ring")).getPropertyValue("--level-color").trim();
           $("rating").parentElement.style.setProperty("--level-color", levelColor);
-          $("progress-track").style.setProperty("--level-color", levelColor);
-          $("progress-fill").style.background = "linear-gradient(90deg, color-mix(in srgb, " + levelColor + " 52%, #30223f), " + levelColor + ")";
           $("progress-title").textContent = Math.round(levelProgress) + "% ДО СЛЕДУЮЩЕГО LVL";
           $("level-caption-value").textContent = level;
           $("progress-value").textContent = elo >= 5000 ? "5000 / 5000 ELO" : Math.round(elo - levelStart) + " / 500 ELO";
           $("progress-fill").style.width = levelProgress + "%";
+          $("level-ring").dataset.loading = "false";
           $("wins").textContent = p.wins;
           $("winrate").textContent = p.win_rate + "%";
           renderActive($("active-duel"), data.active_match);
