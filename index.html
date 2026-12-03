@@ -242,13 +242,15 @@ button.navitem{font-family:inherit;cursor:pointer}
         } else if (error.status === 401) {
           status.textContent = "Telegram не подтвердил авторизацию. Перезапусти Mini App.";
         } else {
-          status.textContent = "Не удалось подключиться к VORTEX API.";
+          console.error("[VORTEX API]", error);
+          status.textContent = "Ошибка API: " + (error.status ? "HTTP " + error.status + " · " : "") + (error.message || "неизвестная ошибка");
         }
       }
 
       async function loadProfile() {
         try {
           const data = await api("/api/me");
+          if (!data || !data.profile) throw new Error("API_RESPONSE_MISSING_PROFILE");
           const p = data.profile;
           $("player-name").textContent = p.nickname;
           $("rating").textContent = p.elo;
