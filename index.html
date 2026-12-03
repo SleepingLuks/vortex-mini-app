@@ -25,19 +25,20 @@ header{position:relative;isolation:isolate;overflow:hidden;display:flex;align-it
 .status{margin-left:auto;white-space:nowrap;font-size:15px;font-weight:800;letter-spacing:.08em;color:#8ce5c2;border:1px solid rgba(91,207,159,.3);border-radius:99px;padding:13px 20px;background:rgba(23,93,69,.2);box-shadow:0 0 24px rgba(42,195,132,.08)}
 .status:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#35d99a;box-shadow:0 0 12px #35d99a;margin-right:10px}
 .view{animation:fade .22s ease}@keyframes fade{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
-.profile{position:relative;display:grid;grid-template-columns:220px minmax(0,1fr) 220px;align-items:center;gap:30px;min-height:290px;padding:28px 42px;margin:0 0 22px;border:2px solid #66517d;border-radius:38px;background:linear-gradient(110deg,rgba(48,42,69,.96),rgba(31,29,51,.96) 62%,rgba(45,35,62,.96));box-shadow:inset 0 0 35px rgba(155,145,210,.045),0 8px 28px rgba(0,0,0,.20);overflow:hidden}
+.profile{position:relative;display:grid;grid-template-columns:220px minmax(0,1fr);align-items:center;gap:30px;min-height:290px;padding:28px 42px;margin:0 0 22px;border:2px solid #66517d;border-radius:38px;background:linear-gradient(110deg,rgba(48,42,69,.96),rgba(31,29,51,.96) 62%,rgba(45,35,62,.96));box-shadow:inset 0 0 35px rgba(155,145,210,.045),0 8px 28px rgba(0,0,0,.20);overflow:hidden}
 .profile:before{content:"";position:absolute;right:-35px;top:-95px;width:300px;height:260px;opacity:.7;pointer-events:none;background:linear-gradient(135deg,rgba(164,89,229,.20),rgba(75,43,125,.05));clip-path:polygon(22% 0,100% 0,100% 75%,74% 100%,55% 72%,38% 100%,0 44%);border:1px solid rgba(160,102,210,.18)}.profile:after{content:"";position:absolute;left:-50px;bottom:-105px;width:240px;height:190px;opacity:.42;pointer-events:none;background:linear-gradient(45deg,rgba(122,67,184,.22),rgba(72,45,122,.03));clip-path:polygon(0 0,54% 0,100% 58%,68% 100%,30% 72%)}
 .avatar{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;border:4px solid #66558a;background:#171526;box-shadow:0 0 20px rgba(128,99,180,.25);color:#a78bd4;font-size:112px;font-weight:900;position:relative;overflow:hidden;isolation:isolate}.avatar img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border:0;border-radius:50%;z-index:1;filter:none;backface-visibility:hidden}.avatar .avatar-fallback{position:relative;z-index:0}.avatar:after{content:none}
 
 .profile-main{min-width:0;position:relative}.profile-label{font-size:12px;font-weight:800;letter-spacing:.16em;color:#9b8ba9;margin-bottom:9px}
 .player{font-size:clamp(24px,3.8vw,42px);font-weight:900;letter-spacing:-.04em;overflow-wrap:anywhere;margin:0 0 8px}
 .elo-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(172,113,212,.35);border-radius:99px;padding:5px 18px;color:#c17de0;font-size:clamp(20px,2.5vw,30px);font-weight:900;background:rgba(85,48,117,.18);text-shadow:0 0 16px rgba(183,97,226,.28)}
-.hint{font-size:12px;color:var(--muted);margin-top:11px}
-.progress-label{display:flex;justify-content:space-between;gap:12px;margin:25px 0 8px;color:#aaa0b8;font-size:clamp(12px,1.5vw,17px);font-weight:800;letter-spacing:.025em}.progress-label #progress-value{display:none}
+.progress-level-row{grid-column:2;display:flex;align-items:center;gap:24px;margin-top:24px;min-width:0}
+.progress-area{flex:1;min-width:0}
+.progress-label{display:flex;justify-content:flex-start;gap:12px;margin:0 0 8px;color:#aaa0b8;font-size:clamp(12px,1.5vw,17px);font-weight:800;letter-spacing:.025em}.progress-label #progress-value{display:none}
 .progress-track{height:17px;border:2px solid #9a70b5;border-radius:99px;padding:3px;background:#120f20;box-shadow:0 0 12px rgba(180,99,228,.23)}
 .progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7254b2,#8c5cb4,#e33b4d);box-shadow:0 0 10px rgba(154,105,193,.38)}
-.level-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
-.level-ring{--level-color:#e94b5b;--level-glow:rgba(233,75,91,.42);width:160px;height:160px;border-radius:50%;display:grid;place-items:center;position:relative;isolation:isolate;filter:drop-shadow(0 0 13px var(--level-glow)) drop-shadow(0 0 27px color-mix(in srgb,var(--level-color) 24%,transparent))}.level-ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.level-ring .ring-track{fill:none;stroke:rgba(78,67,94,.72);stroke-width:10}.level-ring .ring-track-inner{fill:none;stroke:rgba(175,151,198,.12);stroke-width:1.5}.level-ring .ring-progress{fill:none;stroke:var(--level-color);stroke-width:10;stroke-linecap:round;stroke-dasharray:250 408;filter:drop-shadow(0 0 4px var(--level-color)) drop-shadow(0 0 9px var(--level-glow))}.level-ring:before{content:"";position:absolute;inset:15px;border-radius:50%;background:radial-gradient(circle at 48% 34%,#382b48 0%,#211a30 48%,#171321 100%);border:1px solid rgba(190,155,215,.16);box-shadow:inset 0 2px 8px rgba(255,255,255,.045),inset 0 -8px 20px rgba(0,0,0,.28),0 0 0 5px rgba(20,15,31,.62);z-index:-1}.level-ring:after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(206,180,230,.13);box-shadow:0 0 0 1px rgba(0,0,0,.16)}.level-ring strong{position:relative;font-size:42px;font-weight:800;line-height:1;color:var(--level-color);text-shadow:0 0 7px var(--level-glow),0 0 18px var(--level-glow);letter-spacing:-.04em}
+.level-box{position:relative;display:flex;flex:0 0 148px;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.level-ring{--level-color:#e94b5b;--level-glow:rgba(233,75,91,.42);width:142px;height:142px;border-radius:50%;display:grid;place-items:center;position:relative;isolation:isolate;filter:drop-shadow(0 0 13px var(--level-glow)) drop-shadow(0 0 27px color-mix(in srgb,var(--level-color) 24%,transparent))}.level-ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.level-ring .ring-track{fill:none;stroke:rgba(78,67,94,.72);stroke-width:10}.level-ring .ring-track-inner{fill:none;stroke:rgba(175,151,198,.12);stroke-width:1.5}.level-ring .ring-progress{fill:none;stroke:url(#level-arc-gradient);stroke-width:10;stroke-linecap:round;filter:drop-shadow(0 0 4px var(--level-color)) drop-shadow(0 0 9px var(--level-glow))}.level-ring:before{content:"";position:absolute;inset:15px;border-radius:50%;background:radial-gradient(circle at 48% 34%,#382b48 0%,#211a30 48%,#171321 100%);border:1px solid rgba(190,155,215,.16);box-shadow:inset 0 2px 8px rgba(255,255,255,.045),inset 0 -8px 20px rgba(0,0,0,.28),0 0 0 5px rgba(20,15,31,.62);z-index:-1}.level-ring:after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(206,180,230,.13);box-shadow:0 0 0 1px rgba(0,0,0,.16)}.level-ring strong{position:relative;font-size:42px;font-weight:800;line-height:1;color:var(--level-color);text-shadow:0 0 7px var(--level-glow),0 0 18px var(--level-glow);letter-spacing:-.04em}
 .level-ring[data-level="1"]{--level-color:#9a9da8;--level-glow:rgba(154,157,168,.32)}
 .level-ring[data-level="2"]{--level-color:#69bd78;--level-glow:rgba(105,189,120,.34)}
 .level-ring[data-level="3"]{--level-color:#52c7a5;--level-glow:rgba(82,199,165,.34)}
@@ -72,8 +73,8 @@ button.navitem{font-family:inherit;cursor:pointer}
 .api-note{font-size:11px;color:#92869f;text-align:center;margin-top:14px;line-height:1.5}
 .foot{text-align:center;color:#796d87;font-size:10px;margin-top:30px;letter-spacing:.16em;font-weight:800}
 [hidden]{display:none!important}
-@media(max-width:760px){.wrap{width:min(100% - 28px,600px);padding-top:14px;padding-bottom:100px}header{gap:12px;min-height:72px;padding:0 2px 15px;margin-bottom:14px}.brand{min-width:0;gap:10px;font-size:25px}.mark{width:48px;height:50px}.mark svg{width:100%;height:100%}.tagline{display:none}.status{font-size:10px;padding:9px 12px}.profile{grid-template-columns:92px minmax(0,1fr);gap:15px;padding:18px;border-radius:24px;min-height:0}.avatar{width:88px;height:88px;font-size:55px;border-width:3px}.profile-main{grid-column:2}.profile-label{font-size:9px}.player{font-size:22px}.elo-pill{font-size:18px;padding:4px 12px}.hint{font-size:10px}.progress-label{margin-top:17px;font-size:9px}.progress-track{height:13px}.level-box{grid-column:1 / -1;flex-direction:row;justify-content:flex-start;padding:12px 0 0 2px;gap:12px}.level-ring{width:58px;height:58px}.level-ring:before{inset:6px}.level-ring:after{inset:3px}.level-ring strong{font-size:19px}.level-caption{font-size:15px}.level-sub{font-size:9px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{min-height:116px;padding:14px;border-radius:18px}.stat-head{font-size:11px;gap:7px}.stat-icon{font-size:22px}.stat b{font-size:30px;margin-top:13px}.section-title{margin-top:23px}.section-title h2{font-size:13px}.navitem{font-size:11px;padding:10px 7px}nav{width:calc(100% - 28px);gap:8px;padding:7px}}
-@media(min-width:761px) and (max-width:950px){.profile{grid-template-columns:150px minmax(0,1fr) 140px;padding:24px;gap:20px}.avatar{width:140px;height:140px;font-size:80px}.level-ring{width:130px;height:130px}}
+@media(max-width:760px){.wrap{width:min(100% - 28px,600px);padding-top:14px;padding-bottom:100px}header{gap:12px;min-height:72px;padding:0 2px 15px;margin-bottom:14px}.brand{min-width:0;gap:10px;font-size:25px}.mark{width:48px;height:50px}.mark svg{width:100%;height:100%}.tagline{display:none}.status{font-size:10px;padding:9px 12px}.profile{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:16px;border-radius:24px;min-height:0}.avatar{width:72px;height:72px;font-size:45px;border-width:3px}.profile-main{grid-column:2}.profile-label{font-size:9px}.player{font-size:20px}.elo-pill{font-size:17px;padding:4px 10px}.progress-level-row{grid-column:1 / -1;gap:12px;margin-top:16px}.progress-label{margin:0 0 7px;font-size:9px}.progress-track{height:13px}.level-box{flex:0 0 64px;gap:4px}.level-ring{width:60px;height:60px}.level-ring:before{inset:6px}.level-ring:after{inset:3px}.level-ring .ring-track{stroke-width:10}.level-ring .ring-track-inner{stroke-width:1.5}.level-ring .ring-progress{stroke-width:10}.level-ring strong{font-size:19px}.level-caption{font-size:10px;white-space:nowrap}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{min-height:116px;padding:14px;border-radius:18px}.stat-head{font-size:11px;gap:7px}.stat-icon{font-size:22px}.stat b{font-size:30px;margin-top:13px}.section-title{margin-top:23px}.section-title h2{font-size:13px}.navitem{font-size:11px;padding:10px 7px}nav{width:calc(100% - 28px);gap:8px;padding:7px}}
+@media(min-width:761px) and (max-width:950px){.profile{grid-template-columns:150px minmax(0,1fr);padding:24px;gap:20px}.avatar{width:140px;height:140px;font-size:80px}.progress-level-row{gap:14px}.level-box{flex-basis:118px}.level-ring{width:116px;height:116px}}
 </style>
 </head>
 <body>
@@ -90,15 +91,16 @@ button.navitem{font-family:inherit;cursor:pointer}
           <div class="profile-label">PLAYER PROFILE</div>
           <div class="player" id="player-name">Загрузка профиля</div>
           <div class="elo-pill"><span id="rating">—</span> ELO</div>
-          <div class="hint" id="player-id">Подключаем Telegram…</div>
-          <span id="faceit-id" hidden></span>
-          <div class="progress-label"><span id="progress-title">LEVEL PROGRESS</span><span id="progress-value">—</span></div>
-          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-        </div>
-        <div class="level-box">
-          <div class="level-ring" id="level-ring" aria-label="Уровень игрока"><svg viewBox="0 0 160 160" aria-hidden="true"><circle class="ring-track" cx="80" cy="80" r="65"/><circle class="ring-track-inner" cx="80" cy="80" r="72"/><circle class="ring-progress" cx="80" cy="80" r="65" transform="rotate(-132 80 80)"/></svg><strong id="level-value">—</strong></div>
-          <div class="level-caption">LEVEL <span id="level-caption-value">—</span></div>
-          <div class="level-sub" id="level-sub">NEXT: LEVEL —</div>
+          </div>
+        <div class="progress-level-row">
+          <div class="progress-area">
+            <div class="progress-label"><span id="progress-title">LEVEL PROGRESS</span><span id="progress-value">—</span></div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          </div>
+          <div class="level-box">
+            <div class="level-ring" id="level-ring" aria-label="Уровень игрока"><svg viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="level-arc-gradient" gradientUnits="userSpaceOnUse" x1="34" y1="126" x2="126" y2="126"><stop offset="0" stop-color="var(--level-color)" stop-opacity="0"/><stop offset=".14" stop-color="var(--level-color)" stop-opacity=".28"/><stop offset=".34" stop-color="var(--level-color)" stop-opacity="1"/><stop offset=".66" stop-color="var(--level-color)" stop-opacity="1"/><stop offset=".86" stop-color="var(--level-color)" stop-opacity=".28"/><stop offset="1" stop-color="var(--level-color)" stop-opacity="0"/></linearGradient></defs><circle class="ring-track" cx="80" cy="80" r="65"/><circle class="ring-track-inner" cx="80" cy="80" r="72"/><path class="ring-progress" d="M34.04 125.96 A65 65 0 1 1 125.96 125.96"/></svg><strong id="level-value">—</strong></div>
+            <div class="level-caption">LEVEL <span id="level-caption-value">—</span></div>
+          </div>
         </div>
       </section>
       <section class="stats">
@@ -152,7 +154,6 @@ button.navitem{font-family:inherit;cursor:pointer}
         }
       } else {
         $("player-name").textContent = "Предпросмотр Mini App";
-        $("player-id").textContent = "Открой приложение через Telegram";
       }
 
       const resultText = (result) => ({
@@ -250,7 +251,6 @@ button.navitem{font-family:inherit;cursor:pointer}
           const data = await api("/api/me");
           const p = data.profile;
           $("player-name").textContent = p.nickname;
-          $("player-id").textContent = p.faceit_id ? "PLAYER ID: " + p.faceit_id : "Игрок VORTEX";
           $("rating").textContent = p.elo;
           const totalMatches = Number(p.matches ?? p.total_matches ?? p.games ?? 0);
           const wins = Number(p.wins ?? 0);
@@ -266,9 +266,8 @@ button.navitem{font-family:inherit;cursor:pointer}
           $("level-ring").dataset.level = String(level);
           const levelColor = getComputedStyle($("level-ring")).getPropertyValue("--level-color").trim();
           $("progress-fill").style.background = "linear-gradient(90deg, #7254b2, " + levelColor + ")";
-          $("progress-title").textContent = level >= 10 ? "MAX LEVEL" : Math.round(levelProgress) + "% ДО СЛЕДУЮЩЕГО LVL";
+          $("progress-title").textContent = Math.round(levelProgress) + "% ДО СЛЕДУЮЩЕГО LVL";
           $("level-caption-value").textContent = level;
-          $("level-sub").textContent = level >= 10 ? "NEXT: MAX LEVEL" : "NEXT: LEVEL " + (level + 1);
           $("progress-value").textContent = elo >= 5000 ? "5000 / 5000 ELO" : Math.round(elo - levelStart) + " / 500 ELO";
           $("progress-fill").style.width = levelProgress + "%";
           $("wins").textContent = p.wins;
