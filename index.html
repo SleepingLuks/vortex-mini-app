@@ -80,6 +80,9 @@
     .stat svg{width:30px;height:30px;flex:none;filter:drop-shadow(0 0 5px rgba(140,90,230,.35))}
     .stat small{color:#9b97b9;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;line-height:1.15}
     .stat b{font-size:32px;font-weight:800;color:var(--violet);letter-spacing:-.02em;line-height:1.1}
+    .number-reveal{opacity:0;animation:number-reveal .82s cubic-bezier(.2,.75,.25,1) forwards;will-change:opacity,transform,filter}
+    @keyframes number-reveal{0%{opacity:0;transform:translateY(9px);filter:blur(4px)}65%{opacity:.82;filter:blur(.5px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+    @media(prefers-reduced-motion:reduce){.number-reveal{opacity:1;animation:none;transform:none;filter:none}}
     /* sections & lists */
     [hidden]{display:none!important}
     .eyebrow{color:#b99cf5;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin:6px 0 2px}
@@ -452,6 +455,18 @@
         requestAnimationFrame(() => requestAnimationFrame(step));
       }
 
+      function revealNumericStats() {
+        const ids = ["rating-text", "wins", "winrate", "matches", "losses", "lvl-num", "prog-label", "lvl-label", "lvl-next"];
+        ids.forEach((id, index) => {
+          const element = $(id);
+          if (!element || !element.textContent.trim()) return;
+          element.classList.remove("number-reveal");
+          element.style.animationDelay = (index * 75) + "ms";
+          void element.offsetWidth;
+          element.classList.add("number-reveal");
+        });
+      }
+
       function applyVortexProfile(p) {
         const elo = Number(p.elo);
         $("rating-text").textContent = (Number.isFinite(elo) ? elo.toLocaleString("ru-RU") : p.elo) + " elo";
@@ -481,6 +496,7 @@
         setAvatar(p.avatar || p.avatar_url || tg?.initDataUnsafe?.user?.photo_url, p.nickname);
         requestAnimationFrame(() => requestAnimationFrame(() => { $("prog-fill").style.width = pct + "%"; }));
         animateArc(100);
+        revealNumericStats();
       }
 
       async function loadProfile() {
