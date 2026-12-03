@@ -379,7 +379,7 @@
         });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
-          const error = new Error(data.error || "API_ERROR");
+          const error = new Error(data.detail || data.error || "API_ERROR");
           error.status = response.status;
           throw error;
         }
