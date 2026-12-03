@@ -82,7 +82,7 @@ button.navitem{font-family:inherit;cursor:pointer}
           <div class="player" id="player-name">Загрузка профиля</div>
           <div class="elo-pill"><span id="rating">—</span> ELO</div>
           <div class="hint" id="player-id">Подключаем Telegram…</div>
-          <div class="progress-label"><span>ПРОГРЕСС ПРОФИЛЯ</span><span id="progress-value">—</span></div>
+          <div class="progress-label"><span>WIN RATE</span><span id="progress-value">—</span></div>
           <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
         </div>
         <div class="level-box">
@@ -245,7 +245,7 @@ button.navitem{font-family:inherit;cursor:pointer}
           const losses = Math.max(0, totalMatches - wins);
           $("matches-count").textContent = totalMatches || "—";
           $("losses").textContent = totalMatches ? losses : "—";
-          $("level-value").textContent = Math.max(1, Math.floor(Number(p.elo || 0) / 500) + 1);
+          $("level-value").textContent = p.elo;
           $("progress-value").textContent = p.win_rate + "%";
           $("progress-fill").style.width = Math.max(0, Math.min(100, Number(p.win_rate || 0))) + "%";
           $("wins").textContent = p.wins;
