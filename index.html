@@ -43,7 +43,9 @@
     @media(prefers-reduced-motion:reduce){.status,.status i,.status-label{transition:none}}
     /* profile card */
     .profile{position:relative;display:grid;grid-template-columns:68px minmax(0,1fr) 84px;grid-template-areas:"avatar info ring" "bar bar bar";gap:14px;align-items:center;padding:16px;border-radius:22px;background:linear-gradient(120deg,rgba(33,30,54,.84),rgba(24,22,42,.76));box-shadow:0 0 30px rgba(110,70,200,.15);margin-bottom:12px}
-    .profile:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(90deg,#46608f 0,#6b45b8 35%,#b266c9 72%,#c9a6f2 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;opacity:.85}
+    .profile:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(115deg,#34304f 0%,#6351a0 22%,var(--lc,#8f86b8) 48%,#4c8290 72%,#34304f 100%);background-size:300% 300%;animation:profile-gradient-flow 34s ease-in-out infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;opacity:.9}
+     @keyframes profile-gradient-flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+     @media(prefers-reduced-motion:reduce){.profile:before{animation:none}}
     .avatar{grid-area:avatar;width:68px;height:68px;border-radius:50%;padding:3px;background:linear-gradient(145deg,#9a6cf0,#3a2a78);box-shadow:0 0 0 3px rgba(120,80,210,.16),0 0 22px rgba(130,80,230,.45)}
     #avatar-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#1c2bd0,#0a0e50);display:grid;place-items:center}
     #avatar-inner img{width:100%;height:100%;object-fit:cover;display:block}
@@ -130,7 +132,7 @@
           <polygon points="2,4 19,4 32,40 45,4 62,4 38,55 26,55" fill="url(#vg1)" stroke="#8576bd" stroke-width="1"/>
           <polygon points="21,7 27,7 32,24 37,7 43,7 34,45 30,45" fill="url(#vg2)" opacity=".95"/>
           <polygon points="2,4 19,4 26,24 14,12" fill="#fff" opacity=".12"/>
-          <line x1="32" y1="8" x2="32" y2="50" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/>
+
         </svg></div>
         <div class="brand-text"><b>VORTEX</b><span>ESPORTS</span></div>
       </div>
