@@ -147,7 +147,7 @@
         <div class="info">
           <div class="idline"><span class="tag" id="faceit-id">FACEIT</span><span class="hint" id="player-id">Подключаем Telegram…</span></div>
           <div class="player" id="player-name">Загрузка профиля</div>
-          <span class="elo-pill"><span id="rating-text" class="elo-gradient-text" aria-label="ELO">— ELO</span></span>
+          <span class="elo-pill"><span id="rating-text" class="elo-gradient-text" aria-label="elo">— ELO</span></span>
         </div>
         <div class="prog">
           <div class="prog-label" id="prog-label">— ДО СЛЕДУЮЩЕГО LVL</div>
@@ -298,7 +298,7 @@
         left.append(title, detail);
         const right = document.createElement("div");
         right.className = "rowvalue " + (item.elo_change > 0 ? "positive" : item.elo_change < 0 ? "negative" : "");
-        right.textContent = item.result === "cancelled" ? "—" : (item.elo_change > 0 ? "+" : "") + item.elo_change + " ELO";
+        right.textContent = item.result === "cancelled" ? "—" : (item.elo_change > 0 ? "+" : "") + item.elo_change + " elo";
         card.append(left, right);
         return card;
       }
@@ -427,7 +427,7 @@
 
       function applyVortexProfile(p) {
         const elo = Number(p.elo);
-        $("rating-text").textContent = (Number.isFinite(elo) ? elo.toLocaleString("ru-RU") : p.elo) + " ELO";
+        $("rating-text").textContent = (Number.isFinite(elo) ? elo.toLocaleString("ru-RU") : p.elo) + " elo";
         const wins = Number(p.wins), rate = Number(p.win_rate);
         let matches = Number(p.matches ?? p.total_matches);
         let losses = Number(p.losses);
@@ -518,7 +518,7 @@
             left.append(name, detail);
             const elo = document.createElement("div");
             elo.className = "rowvalue";
-            elo.textContent = player.elo + " ELO";
+            elo.textContent = player.elo + " elo";
             card.append(left, elo);
             list.append(card);
           });
