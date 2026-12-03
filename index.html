@@ -45,7 +45,7 @@
     .hint{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
     .player{font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
     .elo-pill{display:inline-block;margin-top:8px;padding:5px 13px;border-radius:99px;border:1px solid rgba(140,110,215,.3);background:rgba(38,32,62,.62);font-weight:800;font-size:15px;white-space:nowrap;color:#c7b6e8;position:relative}
-    #rating{display:inline-block;color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(100deg,#c4a0ff 0%,var(--lc,#8f86b8) 100%);background-clip:text;-webkit-background-clip:text;text-shadow:0 0 12px var(--lc,#8f86b8)}
+    .elo-gradient{display:inline-block;width:76px;height:22px;vertical-align:middle;overflow:visible;filter:drop-shadow(0 0 5px rgba(160,120,230,.28))}.elo-gradient text{fill:url(#elo-gradient)}
     .elo-pill:before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(190,155,245,.08);pointer-events:none}
     .prog{grid-area:bar}
     .prog-label{font-size:11px;color:#9b97b9;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
@@ -57,8 +57,8 @@
     .ring .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(var(--lcr),.16),rgba(22,10,22,.92) 72%);box-shadow:0 0 calc(var(--rs)*.26) rgba(var(--lcr),.36),inset 0 0 calc(var(--rs)*.18) rgba(var(--lcr),.34)}
     .ring .track,.ring .arc,.ring .arcglow{position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - var(--rt) - 1px),#000 calc(100% - var(--rt)),#000 calc(100% - 1px),transparent 100%);mask:radial-gradient(circle closest-side,transparent calc(100% - var(--rt) - 1px),#000 calc(100% - var(--rt)),#000 calc(100% - 1px),transparent 100%)}
     .ring .track{background:rgba(var(--lcr),.2)}
-    .ring .arc,.ring .arcglow{background:conic-gradient(from 180deg,transparent 0deg,transparent var(--s),var(--lc) calc(var(--s) + .8deg),var(--lc) calc(var(--a) - var(--e)),transparent var(--a),transparent 360deg)}
-    .ring .arcglow{filter:blur(calc(var(--rs)*.035));opacity:.95;transform:scale(1.02)}
+    .ring .arcglow{background:conic-gradient(from 180deg,transparent 0deg,transparent var(--s),var(--lc) calc(var(--s) + 14deg),transparent calc(var(--s) + 19deg),transparent 360deg);filter:blur(calc(var(--rs)*.055));opacity:.9;transform:scale(1.02)}
+    .ring .arc{background:conic-gradient(from 180deg,transparent 0deg,transparent var(--s),transparent calc(var(--s) + 1deg),var(--lc) calc(var(--s) + 15deg),var(--lc) calc(var(--a) - var(--e)),transparent var(--a),transparent 360deg)}
     .ring .num{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rs)*.36);color:var(--lc);text-shadow:0 0 calc(var(--rs)*.12) rgba(var(--lcr),.65)}
     .lvl{font-weight:800;font-size:12px;letter-spacing:.02em;color:var(--lc)}
     .next{font-size:9px;color:#8f8bad;font-weight:700;letter-spacing:.03em;white-space:nowrap;margin-top:-3px}
@@ -135,7 +135,7 @@
         <div class="info">
           <div class="idline"><span class="tag" id="faceit-id">FACEIT</span><span class="hint" id="player-id">Подключаем Telegram…</span></div>
           <div class="player" id="player-name">Загрузка профиля</div>
-          <span class="elo-pill"><span id="rating">—</span> ELO</span>
+          <span class="elo-pill"><svg id="rating" class="elo-gradient" viewBox="0 0 76 22" role="img" aria-label="ELO"><defs><linearGradient id="elo-gradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#c4a0ff"/><stop id="elo-level-stop" offset="100%" stop-color="#8f86b8"/></linearGradient></defs><text id="rating-text" x="0" y="17" fill="url(#elo-gradient)" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="800">—</text></svg> ELO</span>
         </div>
         <div class="prog">
           <div class="prog-label" id="prog-label">— ДО СЛЕДУЮЩЕГО LVL</div>
@@ -338,8 +338,8 @@
       }
 
       function paintArc(deg, full) {
-        const startGap = full ? 58 * clamp((360 - deg) / 58, 0, 1) : 58;
-        const endGap = full ? 28 * clamp((360 - deg) / 40, 0, 1) : 28;
+        const startGap = 58;
+        const endGap = 28;
         ringEl.style.setProperty("--a", deg.toFixed(2) + "deg");
         ringEl.style.setProperty("--s", startGap.toFixed(2) + "deg");
         ringEl.style.setProperty("--e", endGap.toFixed(2) + "deg");
@@ -363,7 +363,7 @@
 
       function applyVortexProfile(p) {
         const elo = Number(p.elo);
-        $("rating").textContent = Number.isFinite(elo) ? elo.toLocaleString("ru-RU") : p.elo;
+        $("rating-text").textContent = Number.isFinite(elo) ? elo.toLocaleString("ru-RU") : p.elo;
         const wins = Number(p.wins), rate = Number(p.win_rate);
         let matches = Number(p.matches ?? p.total_matches);
         let losses = Number(p.losses);
@@ -381,12 +381,7 @@
         ringEl.style.setProperty("--lcr", rgb.join(","));
         const card = document.querySelector(".profile");
         card.style.setProperty("--lc", "rgb(" + rgb.join(",") + ")");
-        $("rating").style.setProperty("--lc", "rgb(" + rgb.join(",") + ")");
-        $("rating").style.setProperty("background-image", "linear-gradient(100deg, #c4a0ff 0%, rgb(" + rgb.join(",") + ") 100%)");
-        $("rating").style.setProperty("background-clip", "text");
-        $("rating").style.setProperty("-webkit-background-clip", "text");
-        $("rating").style.setProperty("color", "transparent");
-        $("rating").style.setProperty("-webkit-text-fill-color", "transparent");
+        $("elo-level-stop").setAttribute("stop-color", "rgb(" + rgb.join(",") + ")");
         $("prog-fill").style.setProperty("--lc", "rgb(" + rgb.join(",") + ")");
         $("lvl-num").textContent = lvl;
         $("lvl-label").textContent = "LEVEL " + lvl;
