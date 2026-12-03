@@ -230,10 +230,11 @@
             connectionTimers.push(setTimeout(() => {
               label.textContent = "";
               connectionStatus.classList.remove("is-fading");
+              connectionStatus.classList.add("is-label-online");
               const word = "ONLINE";
               let position = 0;
               const typeNext = () => {
-                if (position >= word.length) { connectionStatus.classList.add("is-label-online"); return; }
+                if (position >= word.length) return;
                 label.textContent += word[position++];
                 connectionTimers.push(setTimeout(typeNext, 115));
               };
