@@ -44,12 +44,13 @@
     .tag{font-size:9px;font-weight:800;letter-spacing:.14em;color:#b99cf5;border:1px solid rgba(150,115,230,.4);border-radius:99px;padding:3px 8px;flex:none}
     .hint{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
     .player{font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
-    .elo-pill{display:inline-block;margin-top:8px;padding:5px 13px;border-radius:99px;border:1px solid rgba(140,110,215,.3);background:rgba(38,32,62,.62);font-weight:800;font-size:15px;white-space:nowrap;background-image:linear-gradient(90deg,color-mix(in srgb,#8a50d4 42%,var(--lc)),var(--lc));-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
-    .elo-pill:before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(38,32,62,.62);z-index:-1}
+    .elo-pill{display:inline-block;margin-top:8px;padding:5px 13px;border-radius:99px;border:1px solid rgba(140,110,215,.3);background:rgba(38,32,62,.62);font-weight:800;font-size:15px;white-space:nowrap;color:#c7b6e8;position:relative}
+    #rating{display:inline-block;background:linear-gradient(100deg,#9b68df 0%,var(--lc,#8f86b8) 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+    .elo-pill:before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(190,155,245,.08);pointer-events:none}
     .prog{grid-area:bar}
     .prog-label{font-size:11px;color:#9b97b9;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
     .bar{height:18px;border-radius:99px;padding:3px;background:rgba(18,15,32,.9);border:2px solid rgba(195,155,255,.55);box-shadow:0 0 14px rgba(150,100,255,.38),inset 0 0 8px rgba(0,0,0,.5)}
-    .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,#5a3aa6 42%,var(--lc)),var(--lc));transition:width 1.4s cubic-bezier(.22,.8,.25,1)}
+    .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#6540a8 0%,#9560d0 42%,var(--lc,#8f86b8) 100%);box-shadow:0 0 9px var(--lc,#8f86b8);transition:width 1.4s cubic-bezier(.22,.8,.25,1);will-change:width}
     /* level ring */
     .ringwrap{grid-area:ring;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
     .ring{--rs:76px;--rt:8px;position:relative;width:var(--rs);height:var(--rs);flex:none}
@@ -97,7 +98,6 @@
       .stat{padding:20px 22px;gap:12px}.stat svg{width:42px;height:42px}.stat small{font-size:15px}.stat b{font-size:48px}
       .foot{font-size:26px;margin-top:26px}
     }
-    @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 
   </style>
 </head>
@@ -306,7 +306,6 @@
       const LVL_RGB = {1:[154,157,168],2:[105,189,120],3:[82,199,165],4:[78,182,216],5:[86,142,232],6:[119,119,232],7:[152,112,223],8:[189,105,206],9:[225,123,85],10:[240,68,85]};
       const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
       const ringEl = $("ring");
-      const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       let arcToken = 0;
 
       function setAvatar(url, name) {
@@ -343,7 +342,6 @@
         const target = clamp(pct, 0, 100) / 100 * 360;
         const full = target >= 359;
         const token = ++arcToken;
-        if (reduceMotion) { paintArc(target, full); return; }
         paintArc(0, full);
         const start = performance.now(), dur = 1500;
         const step = (now) => {
@@ -376,6 +374,8 @@
         ringEl.style.setProperty("--lcr", rgb.join(","));
         const card = document.querySelector(".profile");
         card.style.setProperty("--lc", "rgb(" + rgb.join(",") + ")");
+        $("rating").style.setProperty("--lc", "rgb(" + rgb.join(",") + ")");
+        $("prog-fill").style.setProperty("--lc", "rgb(" + rgb.join(",") + ")");
         $("lvl-num").textContent = lvl;
         $("lvl-label").textContent = "LEVEL " + lvl;
         $("lvl-next").textContent = lvl >= 10 ? "NEXT: MAX LEVEL" : "NEXT: LEVEL " + (lvl + 1);
