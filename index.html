@@ -346,16 +346,21 @@
       }
 
       function animateArc(pct) {
-        const target = clamp(pct, 0, 100) / 100 * 360;
-        const full = target >= 359;
+        const startGap = 58;
+        const endGap = 28;
+        const lineStart = startGap + 15;
+        const visibleSpan = 360 - endGap - lineStart;
+        const fraction = clamp(pct, 0, 100) / 100;
+        const initial = lineStart + endGap;
+        const target = initial + visibleSpan * fraction;
         const token = ++arcToken;
-        paintArc(0, full);
+        paintArc(initial);
         const start = performance.now(), dur = 1500;
         const step = (now) => {
           if (token !== arcToken) return;
           const t = clamp((now - start) / dur, 0, 1);
           const e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2;
-          paintArc(target * e, full);
+          paintArc(initial + (target - initial) * e);
           if (t < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(() => requestAnimationFrame(step));
