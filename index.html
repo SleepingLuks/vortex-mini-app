@@ -249,7 +249,11 @@
       window.addEventListener("pageshow", (event) => {
         if (event.persisted) {
           setConnectionState(false);
+          matchesLoaded = false;
+          ratingLoaded = false;
           loadProfile();
+          loadMatches();
+          loadRating();
         }
       });
       if (tg) {
@@ -469,17 +473,28 @@
         }
       }
 
+      let matchesLoaded = false;
+      let matchesLoading = false;
       async function loadMatches() {
+        if (matchesLoaded || matchesLoading) return;
+        matchesLoading = true;
         try {
           const data = await api("/api/matches");
           renderActive($("matches-active"), data.active);
           renderHistory($("matches-history"), data.history);
+          matchesLoaded = true;
         } catch (error) {
           showApiError(error);
+        } finally {
+          matchesLoading = false;
         }
       }
 
+      let ratingLoaded = false;
+      let ratingLoading = false;
       async function loadRating() {
+        if (ratingLoaded || ratingLoading) return;
+        ratingLoading = true;
         try {
           const data = await api("/api/leaderboard");
           $("my-place").replaceChildren();
@@ -505,8 +520,11 @@
             list.append(card);
           });
           if (!data.players.length) showEmpty(list, "Рейтинг пока пуст", "Игроки появятся после регистрации.");
+          ratingLoaded = true;
         } catch (error) {
           showApiError(error);
+        } finally {
+          ratingLoading = false;
         }
       }
 
@@ -536,7 +554,10 @@
       requestAnimationFrame(() => syncNavIndicator(0));
       window.addEventListener("resize", () => syncNavIndicator());
       setAvatar(tg?.initDataUnsafe?.user?.photo_url, $("player-name").textContent);
+      // Загружаем все разделы параллельно, не дожидаясь открытия вкладок.
       loadProfile();
+      loadMatches();
+      loadRating();
     })();
   </script>
 </body>
