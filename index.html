@@ -394,7 +394,7 @@
         $("prog-label").textContent = pct + "% ДО СЛЕДУЮЩЕГО LVL";
         setAvatar(p.avatar || p.avatar_url || tg?.initDataUnsafe?.user?.photo_url, p.nickname);
         requestAnimationFrame(() => requestAnimationFrame(() => { $("prog-fill").style.width = pct + "%"; }));
-        animateArc(pct);
+        animateArc(100);
       }
 
       async function loadProfile() {
