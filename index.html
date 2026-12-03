@@ -45,7 +45,7 @@
     .hint{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
     .player{font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
     .elo-pill{display:inline-block;margin-top:8px;padding:5px 13px;border-radius:99px;border:1px solid rgba(140,110,215,.3);background:rgba(38,32,62,.62);font-weight:800;font-size:15px;white-space:nowrap;color:#c7b6e8;position:relative}
-    #rating{display:inline-block!important;background:linear-gradient(100deg,#9b68df 0%,var(--lc,#8f86b8) 100%)!important;background-clip:text!important;-webkit-background-clip:text!important;color:var(--lc,#8f86b8)!important;-webkit-text-fill-color:var(--lc,#8f86b8)!important;text-shadow:0 0 12px color-mix(in srgb,var(--lc,#8f86b8) 22%,transparent)}@supports (-webkit-background-clip:text){#rating{color:transparent!important;-webkit-text-fill-color:transparent!important}}
+    #rating{display:inline-block!important;color:var(--lc,#b48cf7)!important;-webkit-text-fill-color:currentColor!important;background:none!important;text-shadow:0 0 12px var(--lc,#8f86b8)}
     .elo-pill:before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(190,155,245,.08);pointer-events:none}
     .prog{grid-area:bar}
     .prog-label{font-size:11px;color:#9b97b9;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
@@ -57,7 +57,7 @@
     .ring .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(var(--lcr),.16),rgba(22,10,22,.92) 72%);box-shadow:0 0 calc(var(--rs)*.26) rgba(var(--lcr),.36),inset 0 0 calc(var(--rs)*.18) rgba(var(--lcr),.34)}
     .ring .track,.ring .arc,.ring .arcglow{position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - var(--rt) - 1px),#000 calc(100% - var(--rt)),#000 calc(100% - 1px),transparent 100%);mask:radial-gradient(circle closest-side,transparent calc(100% - var(--rt) - 1px),#000 calc(100% - var(--rt)),#000 calc(100% - 1px),transparent 100%)}
     .ring .track{background:rgba(var(--lcr),.2)}
-    .ring .arc,.ring .arcglow{background:conic-gradient(from 180deg,transparent 0deg,var(--lc) var(--s),var(--lc) calc(var(--a) - var(--e)),transparent var(--a),transparent 360deg)}
+    .ring .arc,.ring .arcglow{background:conic-gradient(from 180deg,transparent 0deg,transparent var(--s),var(--lc) calc(var(--s) + .8deg),var(--lc) calc(var(--a) - var(--e)),transparent var(--a),transparent 360deg)}
     .ring .arcglow{filter:blur(calc(var(--rs)*.035));opacity:.95;transform:scale(1.02)}
     .ring .num{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rs)*.36);color:var(--lc);text-shadow:0 0 calc(var(--rs)*.12) rgba(var(--lcr),.65)}
     .lvl{font-weight:800;font-size:12px;letter-spacing:.02em;color:var(--lc)}
@@ -79,10 +79,15 @@
     .rowcard strong{display:block;font-size:12px}.rowcard small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
     .rowvalue{text-align:right;font-size:12px;font-weight:800;white-space:nowrap}.positive{color:#5fe0a0}.negative{color:#ff6e86}
     /* nav */
-    nav{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(calc(100% - 32px),968px);margin:0;padding:8px;border-radius:20px;background:rgba(24,21,42,.9);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.28);isolation:isolate}nav:before{content:"";position:absolute;z-index:-1;top:8px;bottom:8px;left:8px;width:calc((100% - 32px)/3);border:1px solid rgba(160,120,240,.55);border-radius:14px;background:linear-gradient(160deg,rgba(110,68,200,.46),rgba(60,36,110,.48));box-shadow:0 0 18px rgba(130,80,230,.28),inset 0 0 12px rgba(180,140,255,.08);transform:translateX(calc(var(--active-index,0)*(100% + 8px)));transition:transform .42s cubic-bezier(.2,.85,.25,1.25)}
-    button.navitem{font-family:inherit;cursor:pointer;position:relative;z-index:1;min-height:56px;border:1px solid transparent;background:transparent;border-radius:14px;padding:8px;text-align:center;color:#a9a5c6;font-size:11px;font-weight:700;transform:translateY(0) scale(1);transition:transform .28s cubic-bezier(.2,.85,.25,1.25),color .22s ease,filter .22s ease;will-change:transform}button.navitem:active{transform:translateY(3px) scale(.94);filter:brightness(1.2)}
-    .navitem i{display:block;font-style:normal;font-size:18px;margin-bottom:4px}
-    .navitem.active{border-color:transparent;background:transparent;color:#fff;transform:translateY(-3px) scale(1.045);text-shadow:0 0 12px rgba(210,180,255,.45);filter:brightness(1.12)}.navitem i{transition:transform .32s cubic-bezier(.2,.85,.25,1.25),text-shadow .22s ease}.navitem.active i{transform:translateY(-2px) scale(1.16);text-shadow:0 0 12px rgba(194,153,255,.8)}
+    nav{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(calc(100% - 32px),968px);margin:0;padding:8px;border-radius:20px;background:rgba(24,21,42,.9);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.28);isolation:isolate;overflow:hidden}
+    nav:before{content:"";position:absolute;z-index:0;top:8px;bottom:8px;left:8px;width:calc((100% - 32px)/3);border:1px solid rgba(160,120,240,.55);border-radius:14px;background:linear-gradient(160deg,rgba(110,68,200,.46),rgba(60,36,110,.48));box-shadow:0 0 18px rgba(130,80,230,.28),inset 0 0 12px rgba(180,140,255,.08);transform:translateX(calc(var(--active-index,0)*(100% + 8px)));transition:transform .42s cubic-bezier(.2,.85,.25,1)}
+    button.navitem{font-family:inherit;cursor:pointer;position:relative;z-index:1;min-width:0;min-height:56px;border:1px solid transparent;background:transparent;border-radius:14px;padding:8px 4px;text-align:center;color:#a9a5c6;font-size:11px;font-weight:700;transform:none;transition:color .22s ease,filter .22s ease;will-change:filter}
+    button.navitem:active{transform:none;filter:brightness(1.3)}
+    .navitem i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;line-height:22px;margin-bottom:4px;transform:translateY(0) scale(1);transition:transform .28s cubic-bezier(.2,.85,.25,1),text-shadow .22s ease}
+    .navitem .swords-icon svg{display:block;width:20px;height:20px;overflow:visible}
+    .navitem.active{border-color:transparent;background:transparent;color:#fff;transform:none;text-shadow:0 0 12px rgba(210,180,255,.45);filter:brightness(1.12)}
+    .navitem.active i{transform:translateY(-2px) scale(1.12);text-shadow:0 0 12px rgba(194,153,255,.8)}
+    .navitem:active i{transform:translateY(2px) scale(.94)}
     .api-note{font-size:10px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5}
     .foot{text-align:center;margin-top:18px;font-weight:800;font-size:19px;letter-spacing:.02em;color:#cbc8e0}.foot span{color:var(--violet)}.foot small{display:block;margin-top:6px;font-size:9px;font-weight:600;letter-spacing:.1em;color:#6d6a86}
     @media(min-width:420px){.stat b{font-size:36px}.player{font-size:23px}}
@@ -182,7 +187,7 @@
 
     <nav>
       <button class="navitem active" type="button" data-tab="profile"><i>◈</i>Профиль</button>
-      <button class="navitem" type="button" data-tab="matches"><i>⚔</i>Матчи</button>
+      <button class="navitem" type="button" data-tab="matches"><i class="swords-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3.2 20.8 17.8"/><path d="M17.8 3.2 3.2 17.8"/><path d="m4.4 4.4 3.1-.3-.3 3.1"/><path d="m19.6 4.4-3.1-.3.3 3.1"/><path d="m2.8 18.2 3 3"/><path d="m18.2 21.2 3-3"/><path d="m4.3 16.7 3 3"/><path d="m16.7 19.7 3-3"/></svg></i>Матчи</button>
       <button class="navitem" type="button" data-tab="rating"><i>♛</i>Рейтинг</button>
     </nav>
     <div class="api-note" id="api-status">Подключение к FACEIT API…</div>
@@ -333,8 +338,8 @@
       }
 
       function paintArc(deg, full) {
-        const startGap = full ? 28 * clamp((360 - deg) / 40, 0, 1) : Math.min(46, deg * 0.75);
-        const endGap = full ? 28 * clamp((360 - deg) / 40, 0, 1) : Math.min(28, deg * 0.45);
+        const startGap = full ? 58 * clamp((360 - deg) / 58, 0, 1) : 58;
+        const endGap = full ? 28 * clamp((360 - deg) / 40, 0, 1) : 28;
         ringEl.style.setProperty("--a", deg.toFixed(2) + "deg");
         ringEl.style.setProperty("--s", startGap.toFixed(2) + "deg");
         ringEl.style.setProperty("--e", endGap.toFixed(2) + "deg");
@@ -377,6 +382,11 @@
         const card = document.querySelector(".profile");
         card.style.setProperty("--lc", "rgb(" + rgb.join(",") + ")");
         $("rating").style.setProperty("--lc", "rgb(" + rgb.join(",") + ")");
+        $("rating").style.setProperty("background-image", "linear-gradient(100deg, #c4a0ff 0%, rgb(" + rgb.join(",") + ") 100%)");
+        $("rating").style.setProperty("background-clip", "text");
+        $("rating").style.setProperty("-webkit-background-clip", "text");
+        $("rating").style.setProperty("color", "transparent");
+        $("rating").style.setProperty("-webkit-text-fill-color", "transparent");
         $("prog-fill").style.setProperty("--lc", "rgb(" + rgb.join(",") + ")");
         $("lvl-num").textContent = lvl;
         $("lvl-label").textContent = "LEVEL " + lvl;
