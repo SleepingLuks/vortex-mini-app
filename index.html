@@ -63,7 +63,7 @@ button.navitem{font-family:inherit;cursor:pointer}
 .api-note{font-size:11px;color:#92869f;text-align:center;margin-top:14px;line-height:1.5}
 .foot{text-align:center;color:#796d87;font-size:10px;margin-top:30px;letter-spacing:.16em;font-weight:800}
 [hidden]{display:none!important}
-@media(max-width:760px){.wrap{width:min(100% - 28px,600px);padding-top:14px;padding-bottom:100px}header{gap:12px;min-height:72px;padding:0 2px 15px;margin-bottom:14px}.brand{min-width:0;gap:10px;font-size:25px}.mark{width:48px;height:50px;font-size:47px}.tagline{display:none}.status{font-size:10px;padding:9px 12px}.profile{grid-template-columns:92px minmax(0,1fr);gap:15px;padding:18px;border-radius:24px;min-height:0}.avatar{width:88px;height:88px;font-size:55px;border-width:3px}.profile-main{grid-column:2}.profile-label{font-size:9px}.player{font-size:22px}.elo-pill{font-size:18px;padding:4px 12px}.hint{font-size:10px}.progress-label{margin-top:17px;font-size:9px}.progress-track{height:13px}.level-box{grid-column:1 / -1;flex-direction:row;justify-content:flex-start;padding:12px 0 0 2px;gap:12px}.level-ring{width:58px;height:58px}.level-ring:before{inset:5px}.level-ring strong{font-size:19px}.level-caption{font-size:15px}.level-sub{font-size:9px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{min-height:116px;padding:14px;border-radius:18px}.stat-head{font-size:11px;gap:7px}.stat-icon{font-size:22px}.stat b{font-size:30px;margin-top:13px}.section-title{margin-top:23px}.section-title h2{font-size:13px}.navitem{font-size:11px;padding:10px 7px}nav{width:calc(100% - 28px);gap:8px;padding:7px}}
+@media(max-width:760px){.wrap{width:min(100% - 28px,600px);padding-top:14px;padding-bottom:100px}header{gap:12px;min-height:72px;padding:0 2px 15px;margin-bottom:14px}.brand{min-width:0;gap:10px;font-size:25px}.mark{width:48px;height:50px}.mark svg{width:100%;height:100%}.tagline{display:none}.status{font-size:10px;padding:9px 12px}.profile{grid-template-columns:92px minmax(0,1fr);gap:15px;padding:18px;border-radius:24px;min-height:0}.avatar{width:88px;height:88px;font-size:55px;border-width:3px}.profile-main{grid-column:2}.profile-label{font-size:9px}.player{font-size:22px}.elo-pill{font-size:18px;padding:4px 12px}.hint{font-size:10px}.progress-label{margin-top:17px;font-size:9px}.progress-track{height:13px}.level-box{grid-column:1 / -1;flex-direction:row;justify-content:flex-start;padding:12px 0 0 2px;gap:12px}.level-ring{width:58px;height:58px}.level-ring:before{inset:5px}.level-ring strong{font-size:19px}.level-caption{font-size:15px}.level-sub{font-size:9px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{min-height:116px;padding:14px;border-radius:18px}.stat-head{font-size:11px;gap:7px}.stat-icon{font-size:22px}.stat b{font-size:30px;margin-top:13px}.section-title{margin-top:23px}.section-title h2{font-size:13px}.navitem{font-size:11px;padding:10px 7px}nav{width:calc(100% - 28px);gap:8px;padding:7px}}
 @media(min-width:761px) and (max-width:950px){.profile{grid-template-columns:150px minmax(0,1fr) 140px;padding:24px;gap:20px}.avatar{width:140px;height:140px;font-size:80px}.level-ring{width:130px;height:130px}}
 </style>
 </head>
@@ -88,8 +88,8 @@ button.navitem{font-family:inherit;cursor:pointer}
         </div>
         <div class="level-box">
           <div class="level-ring" id="level-ring"><strong id="level-value">—</strong></div>
-          <div class="level-caption">VORTEX</div>
-          <div class="level-sub">COMPETITIVE PLAYER</div>
+          <div class="level-caption">LEVEL <span id="level-caption-value">—</span></div>
+          <div class="level-sub" id="level-sub">NEXT: LEVEL —</div>
         </div>
       </section>
       <section class="stats">
@@ -259,7 +259,9 @@ button.navitem{font-family:inherit;cursor:pointer}
           $("losses").textContent = losses;
           $("level-value").textContent = level;
           $("level-ring").style.background = "conic-gradient(#ec4b73 0 " + levelProgress + "%, rgba(121,67,100,.22) " + levelProgress + "% 100%)";
-          $("progress-title").textContent = level >= 10 ? "MAX LEVEL PROGRESS" : "PROGRESS TO LEVEL " + (level + 1);
+          $("progress-title").textContent = level >= 10 ? "MAX LEVEL" : Math.round(levelProgress) + "% ДО СЛЕДУЮЩЕГО LVL";
+          $("level-caption-value").textContent = level;
+          $("level-sub").textContent = level >= 10 ? "NEXT: MAX LEVEL" : "NEXT: LEVEL " + (level + 1);
           $("progress-value").textContent = elo >= 5000 ? "5000 / 5000 ELO" : Math.round(elo - levelStart) + " / 500 ELO";
           $("progress-fill").style.width = levelProgress + "%";
           $("wins").textContent = p.wins;
