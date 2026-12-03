@@ -31,7 +31,7 @@ header{position:relative;isolation:isolate;overflow:hidden;display:flex;align-it
 
 .profile-main{min-width:0;position:relative}.profile-label{font-size:12px;font-weight:800;letter-spacing:.16em;color:#9b8ba9;margin-bottom:9px}
 .player{font-size:clamp(24px,3.8vw,42px);font-weight:900;letter-spacing:-.04em;overflow-wrap:anywhere;margin:0 0 8px}
-.elo-pill{--level-color:#9a9da8;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(154,114,210,.38);border-radius:99px;padding:5px 18px;color:#9a72d2;font-size:clamp(20px,2.5vw,30px);font-weight:900;background:rgba(85,48,117,.18);text-shadow:none}.elo-gradient{background:linear-gradient(100deg,#9a72d2 0%,color-mix(in srgb,#9a72d2 42%,var(--level-color)) 48%,var(--level-color) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--level-color) 24%,transparent))}.elo-label{filter:none}
+.elo-pill{--level-color:#9a9da8;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(154,114,210,.38);border-radius:99px;padding:5px 18px;color:#9a72d2;font-size:clamp(20px,2.5vw,30px);font-weight:900;background:rgba(85,48,117,.18);text-shadow:none}.elo-gradient{display:inline-block;background:linear-gradient(100deg,#9a72d2 0%,color-mix(in srgb,#9a72d2 42%,var(--level-color)) 48%,var(--level-color) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--level-color) 24%,transparent))}
 .progress-level-row{grid-column:2;display:flex;align-items:center;gap:24px;margin-top:24px;min-width:0}.progress-area{transform:none}
 .progress-area{flex:1;min-width:0}
 .progress-label{display:flex;justify-content:flex-start;gap:12px;margin:0 0 8px;color:#aaa0b8;font-size:clamp(12px,1.5vw,17px);font-weight:800;letter-spacing:.025em}.progress-label #progress-value{display:none}
@@ -107,7 +107,6 @@ button.navitem{font-family:inherit;cursor:pointer}
   <path d="M8 10H29L50 72L71 10H92L61 91H39Z" fill="none" stroke="#b58aff" stroke-width="6" opacity=".68" filter="url(#vortex-neon)"/>
   <path d="M18 13H24L50 82L76 13H82L57 88H43Z" fill="none" stroke="#d9c5ff" stroke-width="1.5" stroke-linejoin="round" opacity=".78"/>
   <path d="M30 13L50 68L70 13" fill="none" stroke="#b4eaff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".82" filter="url(#vortex-inner-glow)"/>
-  <path d="M50 17V57" stroke="#f1dcff" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
   <path d="M14 13L39 84M86 13L61 84" stroke="#c8a8ff" stroke-width=".8" opacity=".24"/>
 </svg></div><div class="brand-copy">VORTEX<small>ESPORTS</small></div></div>
       <div class="tagline">COMPETITIVE GAMING</div>
@@ -119,7 +118,7 @@ button.navitem{font-family:inherit;cursor:pointer}
         <div class="profile-main">
           <div class="profile-label">PLAYER PROFILE</div>
           <div class="player" id="player-name">Загрузка профиля</div>
-          <div class="elo-pill"><span class="elo-gradient" id="rating">—</span><span class="elo-gradient elo-label">ELO</span></div>
+          <div class="elo-pill"><span class="elo-gradient" id="rating">— ELO</span></div>
           </div>
         <div class="progress-level-row">
           <div class="progress-area">
@@ -306,7 +305,7 @@ button.navitem{font-family:inherit;cursor:pointer}
           if (!data || !data.profile) throw new Error("API_RESPONSE_MISSING_PROFILE");
           const p = data.profile;
           $("player-name").textContent = p.nickname;
-          $("rating").textContent = p.elo;
+          $("rating").textContent = p.elo + " ELO";
           const totalMatches = Number(p.matches ?? p.total_matches ?? p.games ?? 0);
           const wins = Number(p.wins ?? 0);
           const draws = Number(p.draws ?? 0);
