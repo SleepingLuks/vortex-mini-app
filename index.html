@@ -242,6 +242,15 @@
           }, 120));
         }, 1640));
       }
+      // Каждый новый запуск страницы начинается с явного красного OFFLINE.
+      connectionStatus.classList.remove("is-connecting", "is-fading", "is-online", "is-label-online");
+      connectionStatus.querySelector(".status-label").textContent = "OFFLINE";
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+          setConnectionState(false);
+          loadProfile();
+        }
+      });
       if (tg) {
         tg.ready();
         tg.expand();
