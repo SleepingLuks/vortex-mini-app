@@ -238,7 +238,6 @@ button.navitem{font-family:inherit;cursor:pointer}
           const p = data.profile;
           $("player-name").textContent = p.nickname;
           $("player-id").textContent = p.faceit_id ? "PLAYER ID: " + p.faceit_id : "Игрок VORTEX";
-          $("faceit-id").textContent = "PLAYER";
           $("rating").textContent = p.elo;
           const totalMatches = Number(p.matches ?? p.total_matches ?? p.games ?? 0);
           const wins = Number(p.wins ?? 0);
