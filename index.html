@@ -87,7 +87,7 @@ button.navitem{font-family:inherit;cursor:pointer}
           <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
         </div>
         <div class="level-box">
-          <div class="level-ring"><strong id="level-value">—</strong></div>
+          <div class="level-ring" id="level-ring"><strong id="level-value">—</strong></div>
           <div class="level-caption">VORTEX</div>
           <div class="level-sub">COMPETITIVE PLAYER</div>
         </div>
@@ -242,10 +242,15 @@ button.navitem{font-family:inherit;cursor:pointer}
           $("rating").textContent = p.elo;
           const totalMatches = Number(p.matches ?? p.total_matches ?? p.games ?? 0);
           const wins = Number(p.wins ?? 0);
-          const losses = Math.max(0, totalMatches - wins);
-          $("matches-count").textContent = totalMatches || "—";
-          $("losses").textContent = totalMatches ? losses : "—";
-          $("level-value").textContent = p.elo;
+          const draws = Number(p.draws ?? 0);
+          const losses = Number(p.losses ?? Math.max(0, totalMatches - wins - draws));
+          const elo = Math.max(0, Math.min(5000, Number(p.elo) || 0));
+          const level = Math.min(10, Math.floor(elo / 500) + 1);
+          const levelProgress = elo >= 5000 ? 100 : (elo % 500) / 500 * 100;
+          $("matches-count").textContent = totalMatches;
+          $("losses").textContent = losses;
+          $("level-value").textContent = level;
+          $("level-ring").style.background = "conic-gradient(#ec4b73 0 " + levelProgress + "%, rgba(121,67,100,.22) " + levelProgress + "% 100%)";
           $("progress-value").textContent = p.win_rate + "%";
           $("progress-fill").style.width = Math.max(0, Math.min(100, Number(p.win_rate || 0))) + "%";
           $("wins").textContent = p.wins;
