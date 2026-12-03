@@ -82,7 +82,7 @@
     .stat b{font-size:32px;font-weight:800;color:var(--violet);letter-spacing:-.02em;line-height:1.1}
     .number-reveal{opacity:0;animation:number-reveal .82s cubic-bezier(.2,.75,.25,1) forwards;will-change:opacity,transform,filter}
     @keyframes number-reveal{0%{opacity:0;transform:translateY(9px);filter:blur(4px)}65%{opacity:.82;filter:blur(.5px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
-    @media(prefers-reduced-motion:reduce){.number-reveal{opacity:1;animation:none;transform:none;filter:none}}
+    @media(prefers-reduced-motion:reduce){.number-reveal{animation:number-reveal .82s cubic-bezier(.2,.75,.25,1) forwards}}
     /* sections & lists */
     [hidden]{display:none!important}
     .eyebrow{color:#b99cf5;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin:6px 0 2px}
