@@ -34,10 +34,11 @@
     .status i{position:relative;z-index:2;width:9px;height:9px;flex:none;border-radius:50%;background:#ff607b;box-shadow:0 0 9px #ff607b;transition:background .4s ease,box-shadow .4s ease,transform .4s ease}
     .status-label{position:relative;z-index:2;display:inline-block;width:58px;text-align:center;line-height:1.15em;opacity:1}
     .status.is-fading .status-label{animation:status-text-fade 1.05s ease-in-out forwards}
-    .status.is-online{color:#3fd9a8;background:rgba(26,57,54,.5);border-color:rgba(63,217,168,.55);box-shadow:0 0 20px rgba(63,217,168,.16),inset 0 0 14px rgba(63,217,168,.1)}
+    .status{background-color:rgba(48,31,51,.58);background-image:linear-gradient(90deg,rgba(63,217,168,0) 0%,rgba(63,217,168,.18) 100%);background-size:0% 100%;background-repeat:no-repeat;transition:color .7s ease,border-color .7s ease,box-shadow .7s ease,background-size 1.05s ease}
+    .status.is-online{color:#3fd9a8;border-color:rgba(63,217,168,.55);box-shadow:0 0 20px rgba(63,217,168,.16),inset 0 0 14px rgba(63,217,168,.1);background-size:100% 100%}
     .status.is-online i{background:#2fe3a0;box-shadow:0 0 9px #2fe3a0,0 0 18px rgba(47,227,160,.65);transform:scale(1.12)}
-    .status.is-connecting i{animation:status-dot-blink .82s ease-in-out 4}
-    @keyframes status-dot-blink{0%,100%{opacity:.22;background:#ff607b;box-shadow:0 0 2px rgba(255,96,123,.2);transform:scale(.72)}50%{opacity:1;background:#8affc9;box-shadow:0 0 13px #2fe3a0,0 0 25px rgba(47,227,160,.9);transform:scale(1.38)}}
+    .status.is-connecting i{animation:status-dot-blink .82s ease-in-out 2}
+    @keyframes status-dot-blink{0%,100%{opacity:.22;box-shadow:0 0 2px rgba(255,96,123,.2);transform:scale(.72)}50%{opacity:1;box-shadow:0 0 13px rgba(255,96,123,.95),0 0 25px rgba(255,96,123,.65);transform:scale(1.38)}}
     @keyframes status-text-fade{0%{opacity:1;filter:blur(0)}55%{opacity:.38;filter:blur(1.5px)}100%{opacity:0;filter:blur(3px)}}
     @media(prefers-reduced-motion:reduce){.status,.status i,.status-label{transition:none}}
     /* profile card */
@@ -223,23 +224,24 @@
         connectionStatus.classList.add("is-connecting");
         connectionTimers.push(setTimeout(() => {
           connectionStatus.classList.remove("is-connecting");
-          connectionStatus.classList.add("is-fading");
+          connectionStatus.classList.add("is-online");
           connectionTimers.push(setTimeout(() => {
-            label.textContent = "";
-            connectionStatus.classList.remove("is-fading");
-            connectionStatus.classList.add("is-online");
-            const word = "ONLINE";
-            let position = 0;
-            const typeNext = () => {
-              if (position >= word.length) return;
-              label.textContent += word[position++];
-              connectionTimers.push(setTimeout(typeNext, 115));
-            };
-            typeNext();
-          }, 1100));
-        }, 3280));
+            connectionStatus.classList.add("is-fading");
+            connectionTimers.push(setTimeout(() => {
+              label.textContent = "";
+              connectionStatus.classList.remove("is-fading");
+              const word = "ONLINE";
+              let position = 0;
+              const typeNext = () => {
+                if (position >= word.length) return;
+                label.textContent += word[position++];
+                connectionTimers.push(setTimeout(typeNext, 115));
+              };
+              typeNext();
+            }, 1100));
+          }, 120));
+        }, 1640));
       }
-
       if (tg) {
         tg.ready();
         tg.expand();
