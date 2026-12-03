@@ -80,8 +80,8 @@
     .stat svg{width:30px;height:30px;flex:none;filter:drop-shadow(0 0 5px rgba(140,90,230,.35))}
     .stat small{color:#9b97b9;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;line-height:1.15}
     .stat b{font-size:32px;font-weight:800;color:var(--violet);letter-spacing:-.02em;line-height:1.1}
-    .number-reveal{opacity:0;animation:number-reveal .82s cubic-bezier(.2,.75,.25,1) forwards;will-change:opacity,transform,filter}
-    @keyframes number-reveal{0%{opacity:0;transform:translateY(9px);filter:blur(4px)}45%{opacity:.72;filter:blur(2.5px)}70%{opacity:.9;filter:blur(1.25px)}88%{opacity:.98;filter:blur(.45px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+    .number-reveal{opacity:0;animation:number-reveal 1.35s cubic-bezier(.2,.75,.25,1) forwards;will-change:opacity,transform,filter}
+    @keyframes number-reveal{0%{opacity:0;transform:translateY(9px);filter:blur(4px)}10%{filter:blur(3.96px)}20%{filter:blur(3.84px)}30%{filter:blur(3.66px)}40%{filter:blur(3.4px)}50%{filter:blur(3.08px)}60%{filter:blur(2.68px)}70%{filter:blur(2.2px)}80%{filter:blur(1.62px)}88%{filter:blur(1.08px)}94%{filter:blur(.58px)}98%{filter:blur(.2px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
     @media(prefers-reduced-motion:reduce){.number-reveal{animation:number-reveal .82s cubic-bezier(.2,.75,.25,1) forwards}}
     /* sections & lists */
     [hidden]{display:none!important}
