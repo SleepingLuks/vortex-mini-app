@@ -266,7 +266,8 @@ button.navitem{font-family:inherit;cursor:pointer}
           $("level-value").textContent = level;
           $("level-ring").dataset.level = String(level);
           $("level-ring").style.setProperty("--level-progress", (levelProgress * .75) + "%");
-          $("progress-fill").style.background = "linear-gradient(90deg, color-mix(in srgb, var(--level-color) 68%, #7254b2), var(--level-color))";
+          const levelColor = getComputedStyle($("level-ring")).getPropertyValue("--level-color").trim();
+          $("progress-fill").style.background = "linear-gradient(90deg, #7254b2, " + levelColor + ")";
           $("progress-title").textContent = level >= 10 ? "MAX LEVEL" : Math.round(levelProgress) + "% ДО СЛЕДУЮЩЕГО LVL";
           $("level-caption-value").textContent = level;
           $("level-sub").textContent = level >= 10 ? "NEXT: MAX LEVEL" : "NEXT: LEVEL " + (level + 1);
