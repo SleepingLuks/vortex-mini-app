@@ -267,7 +267,7 @@
           <polygon points="2,4 19,4 26,24 14,12" fill="#fff" opacity=".12"/>
 
         </svg></div>
-        <div class="brand-text"><b>VORTEX</b><span>ESPORTS</span></div>
+        <div class="brand-text"><b>VORTEX</b><span>FACEIT</span></div>
       </div>
       <div class="tagline">COMPETITIVE GAMING</div>
       <div class="status" id="connection-status" role="status" aria-live="polite" tabindex="0" title="Обновить страницу" aria-label="Статус подключения. Нажмите, чтобы обновить страницу"><i></i><span class="status-label">OFFLINE</span></div>
@@ -280,7 +280,7 @@
     </section>
 
     <section id="registration-view" class="registration-view" hidden aria-labelledby="registration-title">
-      <div class="registration-kicker">VORTEX PLAYER IDENTITY</div>
+      <div class="registration-kicker">VORTEX FACEIT PLAYER IDENTITY</div>
       <h1 id="registration-title">Создание профиля</h1>
       <p class="registration-copy">Укажи игровой ник и ID из Block Strike. Telegram-аккаунт будет автоматически привязан к твоему профилю VORTEX FACEIT.</p>
       <form id="registration-form" class="registration-form" autocomplete="off">
@@ -348,7 +348,7 @@
 
     <section id="view-rating" class="view" hidden>
       <div id="players-hub">
-        <div class="eyebrow">VORTEX COMMUNITY</div>
+        <div class="eyebrow">VORTEX FACEIT COMMUNITY</div>
         <div class="section-title"><h2>ИГРОКИ</h2><span>COMMUNITY</span></div>
         <p class="players-intro">Соревнуйся, находи напарников и собирай свою команду.</p>
         <button class="players-feature players-feature-primary" type="button" data-players-page="leaderboard">
@@ -473,7 +473,7 @@
       <button class="navitem" type="button" data-tab="settings"><i class="settings-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="url(#settings-gear-gradient)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="settings-gear-gradient" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#d9b7ff"/><stop offset=".55" stop-color="currentColor"/><stop offset="1" stop-color="#8d79d8"/></linearGradient></defs><path d="M10.1 2.9h3.8l.55 2.05a7.4 7.4 0 0 1 1.65.96l2.02-.62 1.9 3.3-1.48 1.5a7.6 7.6 0 0 1 0 1.92l1.48 1.5-1.9 3.3-2.02-.62a7.4 7.4 0 0 1-1.65.96l-.55 2.05h-3.8l-.55-2.05a7.4 7.4 0 0 1-1.65-.96l-2.02.62-1.9-3.3 1.48-1.5a7.6 7.6 0 0 1 0-1.92l-1.48-1.5 1.9-3.3 2.02.62a7.4 7.4 0 0 1 1.65-.96l.55-2.05Z" transform="translate(0 0) scale(1)"/><circle cx="12" cy="11" r="3.15"/></svg></i>Настройки</button>
     </nav>
     <div class="api-note" id="api-status">Подключение к FACEIT API…</div>
-    <div class="foot">VORTEX <span>ESPORTS</span><small>UNOFFICIAL COMMUNITY PROJECT</small></div>
+    <div class="foot">VORTEX <span>FACEIT</span><small>UNOFFICIAL COMMUNITY PROJECT</small></div>
   </main>
 
   <script>
@@ -670,7 +670,7 @@
 
       function showApiError(error) {
         if (error.message === "API_NOT_CONFIGURED") {
-          status.textContent = "Не указан адрес VORTEX API.";
+          status.textContent = "Не указан адрес VORTEX FACEIT API.";
         } else if (error.message === "OPEN_IN_TELEGRAM") {
           status.textContent = "Открой Mini App через Telegram.";
         } else if (error.status === 404) {
@@ -1119,7 +1119,7 @@
         playersSubpage.hidden = false;
         $("players-page-title").textContent = meta[0];
         $("players-page-meta").textContent = meta[1];
-        $("players-page-eyebrow").textContent = "VORTEX · " + page.toUpperCase();
+        $("players-page-eyebrow").textContent = "VORTEX FACEIT · " + page.toUpperCase();
         $("leaderboard-controls").hidden = page !== "leaderboard";
         $("players-search-panel").hidden = page !== "search";
         $("players-placeholder").hidden = page === "leaderboard" || page === "search";
@@ -1160,7 +1160,7 @@
             const name = document.createElement("strong");
             name.textContent = player.nickname || "Игрок";
             const meta = document.createElement("small");
-            meta.textContent = player.bs_id ? "BS ID: " + player.bs_id : "Игрок VORTEX";
+            meta.textContent = player.bs_id ? "BS ID: " + player.bs_id : "Игрок VORTEX FACEIT";
             details.append(name, meta);
             card.append(details);
             list.append(card);
@@ -1347,7 +1347,7 @@
         $("registration-error").textContent = "";
         document.querySelectorAll(".view, nav").forEach(element => { element.hidden = true; });
         setConnectionState(false);
-        status.textContent = "Заверши регистрацию, чтобы открыть профиль VORTEX.";
+        status.textContent = "Заверши регистрацию, чтобы открыть профиль VORTEX FACEIT.";
       }
 
       $("registration-form").addEventListener("submit", async event => {
