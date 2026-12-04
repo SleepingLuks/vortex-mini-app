@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://isolated-parish-duke-father.trycloudflare.com";
+window.FACEIT_API_BASE = "https://detected-polls-webmasters-internationally.trycloudflare.com";
