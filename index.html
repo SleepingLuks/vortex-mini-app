@@ -1329,7 +1329,12 @@
                 const found = await socialCall("/clans?q=" + encodeURIComponent(q), "GET");
                 const panel = button.closest(".social-panel");
                 panel.querySelectorAll(".social-row").forEach(row => row.remove());
-                (found.clans || []).forEach(c => panel.append(socialRow("[" + c.tag + "] " + c.name, c.members + "/" + c.max_members + " участников · " + c.games + " матчей", [socialButton("ПОДАТЬ ЗАЯВКУ", "clan-join", c.id)])));
+                (found.clans || []).forEach(c => {
+                  const row = socialRow("[" + c.tag + "] " + c.name, c.members + "/" + c.max_members + " участников · " + c.games + " матчей", found.mine ? [] : [socialButton("ПОДАТЬ ЗАЯВКУ", "clan-join", c.id)]);
+                  panel.append(row);
+                  const joinButton = row.querySelector("button[data-social-action='clan-join']");
+                  if (joinButton) joinButton.addEventListener("click", () => runSocialAction("/clans/" + c.id + "/join"));
+                });
               }
             });
           });
