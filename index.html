@@ -89,6 +89,23 @@
     .section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}.section-title h2{font-size:13px;margin:0;letter-spacing:.06em;color:#d9d5ee}.section-title span{font-size:10px;color:var(--muted);letter-spacing:.12em}
     .empty{background:var(--panel);border:1px dashed rgba(125,105,195,.4);border-radius:16px;padding:20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}.empty strong{display:block;color:#e2dff2;font-size:13px;margin-bottom:5px}
     .list{display:grid;gap:8px}
+    .players-intro{margin:0 0 14px;color:#a9a4c3;font-size:12px;line-height:1.6}
+    .players-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+    .players-feature{display:flex;align-items:center;gap:11px;width:100%;min-width:0;padding:14px 12px;border:1px solid rgba(145,119,205,.25);border-radius:16px;background:linear-gradient(125deg,rgba(38,32,62,.88),rgba(22,20,39,.9));color:var(--white);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s ease,transform .2s ease,background .2s ease}
+    .players-feature:active{transform:scale(.985)}
+    .players-feature-primary{min-height:88px;padding:17px;border-color:rgba(177,145,245,.46);background:linear-gradient(115deg,rgba(104,72,163,.32),rgba(32,27,52,.9));box-shadow:0 0 24px rgba(120,85,190,.1)}
+    .players-feature-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:rgba(160,120,240,.16);color:#d9b7ff;font-size:22px}
+    .players-feature-primary .players-feature-icon{width:46px;height:46px;font-size:27px}
+    .players-feature-copy{display:block;min-width:0;flex:1}
+    .players-feature-copy strong{display:block;font-size:12px;font-weight:800;letter-spacing:.02em}
+    .players-feature-copy small{display:block;margin-top:4px;color:#9791b1;font-size:9px;line-height:1.4}
+    .players-feature-arrow{margin-left:auto;color:#cbb4f5;font-size:22px;line-height:1}
+    .players-back{margin:0 0 12px}
+    .players-mode-list{display:flex;gap:7px;overflow-x:auto;padding:2px 0 9px;scrollbar-width:none}
+    .players-mode-list::-webkit-scrollbar{display:none}
+    .players-mode{flex:none;padding:9px 12px;border:1px solid rgba(145,119,205,.28);border-radius:11px;background:rgba(28,24,47,.8);color:#aaa4c4;font:700 10px Inter, sans-serif;cursor:pointer}
+    .players-mode.active{border-color:rgba(185,156,245,.75);background:rgba(117,81,180,.28);color:#e4d5ff;box-shadow:0 0 12px rgba(145,105,220,.12)}
+    .navitem[data-tab="rating"] i svg{filter:drop-shadow(0 0 4px rgba(169,139,232,.38))}
     .leaderboard-search{display:block;position:relative;width:100%;margin:8px 0 20px}
     .leaderboard-search:before{content:"⌕";position:absolute;left:14px;top:50%;transform:translateY(-54%);font-size:23px;line-height:1;color:#a995d7;pointer-events:none}
     .leaderboard-search input{display:block;width:100%;height:46px;padding:0 15px 0 43px;border:1px solid rgba(145,119,205,.27);border-radius:15px;outline:none;background:linear-gradient(110deg,rgba(35,30,56,.88),rgba(25,23,43,.82));color:#eeeafa;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.025);transition:border-color .2s ease,box-shadow .2s ease}
@@ -300,12 +317,41 @@
     </section>
 
     <section id="view-rating" class="view" hidden>
-      <div class="eyebrow">COMPETITIVE RANKING</div>
-      <div class="section-title"><h2>ЛИДЕРБОРД</h2><span>TOP 50</span></div>
-      <label class="leaderboard-search" aria-label="Поиск игрока">
-        <input id="leaderboard-search" type="search" placeholder="Найти игрока..." autocomplete="off" spellcheck="false">
-      </label>
-      <div class="list" id="leaderboard-list" aria-live="polite"></div>
+      <div id="players-hub">
+        <div class="eyebrow">VORTEX COMMUNITY</div>
+        <div class="section-title"><h2>ИГРОКИ</h2><span>COMMUNITY</span></div>
+        <p class="players-intro">Соревнуйся, находи напарников и собирай свою команду.</p>
+        <button class="players-feature players-feature-primary" type="button" data-players-page="leaderboard">
+          <span class="players-feature-icon">♛</span>
+          <span class="players-feature-copy"><strong>Лидерборд</strong><small>Рейтинг игроков по игровым режимам</small></span>
+          <span class="players-feature-arrow">›</span>
+        </button>
+        <div class="players-grid">
+          <button class="players-feature" type="button" data-players-page="friends"><span class="players-feature-icon">♧</span><span class="players-feature-copy"><strong>Друзья</strong><small>Список и заявки</small></span><span class="players-feature-arrow">›</span></button>
+          <button class="players-feature" type="button" data-players-page="clans"><span class="players-feature-icon">⚑</span><span class="players-feature-copy"><strong>Кланы</strong><small>Создание и поиск клана</small></span><span class="players-feature-arrow">›</span></button>
+          <button class="players-feature" type="button" data-players-page="teams"><span class="players-feature-icon">⬡</span><span class="players-feature-copy"><strong>Команды</strong><small>Пати и приглашения</small></span><span class="players-feature-arrow">›</span></button>
+          <button class="players-feature" type="button" data-players-page="search"><span class="players-feature-icon">⌕</span><span class="players-feature-copy"><strong>Найти игрока</strong><small>По игровому нику или ID</small></span><span class="players-feature-arrow">›</span></button>
+        </div>
+      </div>
+      <div id="players-subpage" hidden>
+        <button class="manage-button secondary players-back" id="players-back" type="button">← Игроки</button>
+        <div class="eyebrow" id="players-page-eyebrow">COMMUNITY</div>
+        <div class="section-title"><h2 id="players-page-title">ЛИДЕРБОРД</h2><span id="players-page-meta"></span></div>
+        <div id="leaderboard-controls">
+          <div class="players-mode-list" id="leaderboard-modes">
+            <button type="button" class="players-mode active" data-mode="1v1">1×1</button>
+            <button type="button" class="players-mode" data-mode="4v4">4×4</button>
+            <button type="button" class="players-mode" data-mode="5v5">5×5</button>
+            <button type="button" class="players-mode" data-mode="melee1v1">Резня 1×1</button>
+            <button type="button" class="players-mode" data-mode="melee2v2">Резня 2×2</button>
+          </div>
+          <label class="leaderboard-search" aria-label="Поиск игрока">
+            <input id="leaderboard-search" type="search" placeholder="Найти игрока..." autocomplete="off" spellcheck="false">
+          </label>
+          <div class="list" id="leaderboard-list" aria-live="polite"></div>
+        </div>
+        <div id="players-placeholder" class="empty" hidden></div>
+      </div>
     </section>
 
 <section id="view-settings" class="view" hidden>
@@ -372,7 +418,7 @@
     <nav>
       <button class="navitem active" type="button" data-tab="profile"><i class="profile-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><defs><linearGradient id="profile-person-gradient" x1="4" y1="3" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#d9b7ff"/><stop offset=".55" stop-color="currentColor"/><stop offset="1" stop-color="#8d79d8"/></linearGradient></defs><circle cx="12" cy="7.4" r="3.35" fill="url(#profile-person-gradient)" fill-opacity=".2" stroke="url(#profile-person-gradient)" stroke-width="1.65"/><path d="M4.15 20.4c.48-4.12 3.45-6.65 7.85-6.65s7.37 2.53 7.85 6.65H4.15Z" fill="url(#profile-person-gradient)" fill-opacity=".17" stroke="url(#profile-person-gradient)" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.25 15.15c1.05.75 2.28 1.12 3.75 1.12s2.7-.37 3.75-1.12" stroke="url(#profile-person-gradient)" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/></svg></i>Профиль</button>
       <button class="navitem" type="button" data-tab="matches"><i class="matches-clock-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><defs><linearGradient id="matches-clock-gradient" x1="4" y1="3" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#d9b7ff"/><stop offset=".55" stop-color="currentColor"/><stop offset="1" stop-color="#8d79d8"/></linearGradient></defs><circle cx="12" cy="12" r="8.65" fill="url(#matches-clock-gradient)" fill-opacity=".13" stroke="url(#matches-clock-gradient)" stroke-width="1.65"/><path d="M12 6.8v5.45l3.55 2.15" stroke="url(#matches-clock-gradient)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.1 2.9 6.6 4.4M15.9 2.9l1.5 1.5" stroke="url(#matches-clock-gradient)" stroke-width="1.45" stroke-linecap="round" opacity=".8"/></svg></i>Матчи</button>
-      <button class="navitem" type="button" data-tab="rating"><i>♛</i>Рейтинг</button>
+      <button class="navitem" type="button" data-tab="rating"><i class="players-nav-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="url(#players-nav-gradient)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="players-nav-gradient" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#d9b7ff"/><stop offset=".55" stop-color="currentColor"/><stop offset="1" stop-color="#8d79d8"/></linearGradient></defs><circle cx="9" cy="8" r="3.1"/><path d="M3.2 19c.35-3.1 2.3-4.9 5.8-4.9s5.45 1.8 5.8 4.9"/><path d="M16 5.2a3 3 0 0 1 0 5.8M17.1 14.4c2.2.5 3.4 2 3.7 4.6"/></svg></i>Игроки</button>
       <button class="navitem" type="button" data-tab="settings"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="url(#settings-gear-gradient)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="settings-gear-gradient" x1="4" y1="3" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#d9b7ff"/><stop offset=".55" stop-color="currentColor"/><stop offset="1" stop-color="#8d79d8"/></linearGradient></defs><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.7 7.7 0 0 1-1.6.9l-.2 1.5h-3l-.3-1.5a7.7 7.7 0 0 1-1.6-.9l-1.4.5L8 14.4l1.1-.9a7.3 7.3 0 0 1 0-1.9L8 10.7l1.5-2.6 1.4.5a7.7 7.7 0 0 1 1.6-.9l.3-1.5h3l.2 1.5a7.7 7.7 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7.3 7.3 0 0 1 0 1.9Z" transform="translate(-1.3 -.4) scale(.96)"/></svg></i>Настройки</button>
     </nav>
     <div class="api-note" id="api-status">Подключение к FACEIT API…</div>
@@ -947,6 +993,8 @@
       let ratingLoaded = false;
       let ratingLoading = false;
       let leaderboardPlayers = [];
+      let leaderboardMyPlace = null;
+      let leaderboardMode = "1v1";
       const leaderboardSearch = $("leaderboard-search");
       function renderLeaderboard() {
         const list = $("leaderboard-list");
@@ -984,23 +1032,71 @@
           else showEmpty(list, "Рейтинг пока пуст", "Игроки появятся после регистрации.");
         }
       }
-      let leaderboardMyPlace = null;
       leaderboardSearch.addEventListener("input", renderLeaderboard);
-      async function loadRating() {
-        if (ratingLoaded || ratingLoading) return;
+      async function loadRating(force = false) {
+        if (ratingLoading) return;
+        if (ratingLoaded && !force) { renderLeaderboard(); return; }
         ratingLoading = true;
+        $("leaderboard-list").innerHTML = '<div class="empty"><strong>Загрузка лидерборда…</strong></div>';
         try {
-          const data = await api("/api/v1/leaderboard");
+          const data = await api("/api/v1/leaderboard?mode=" + encodeURIComponent(leaderboardMode));
           leaderboardMyPlace = data.my_place ?? null;
           leaderboardPlayers = Array.isArray(data.players) ? data.players : [];
           renderLeaderboard();
           ratingLoaded = true;
         } catch (error) {
           showApiError(error);
+          showEmpty($("leaderboard-list"), "Не удалось загрузить лидерборд", "Проверь подключение и попробуй ещё раз.");
         } finally {
           ratingLoading = false;
         }
       }
+
+      const playersHub = $("players-hub");
+      const playersSubpage = $("players-subpage");
+      const playersPageTitles = {
+        leaderboard: ["ЛИДЕРБОРД", "TOP 10"],
+        friends: ["ДРУЗЬЯ", "SOCIAL"],
+        clans: ["КЛАНЫ", "COMMUNITY"],
+        teams: ["КОМАНДЫ", "PARTY"],
+        search: ["ПОИСК ИГРОКА", "SEARCH"]
+      };
+      function openPlayersPage(page) {
+        const meta = playersPageTitles[page];
+        if (!meta) return;
+        playersHub.hidden = true;
+        playersSubpage.hidden = false;
+        $("players-page-title").textContent = meta[0];
+        $("players-page-meta").textContent = meta[1];
+        $("players-page-eyebrow").textContent = "VORTEX · " + page.toUpperCase();
+        $("leaderboard-controls").hidden = page !== "leaderboard";
+        $("players-placeholder").hidden = page === "leaderboard";
+        if (page === "leaderboard") loadRating();
+        else {
+          const messages = {
+            friends: "Раздел друзей готовится к подключению: список, поиск игроков, входящие и исходящие заявки.",
+            clans: "Раздел кланов: создание, поиск, участники, приглашения и таблица лучших кланов.",
+            teams: "Раздел команд: создание пати, приглашения, состав и управление лидером.",
+            search: "Поиск игроков по игровому нику и Block Strike ID появится здесь."
+          };
+          $("players-placeholder").textContent = messages[page];
+        }
+      }
+      document.querySelectorAll("[data-players-page]").forEach(button => {
+        button.addEventListener("click", () => openPlayersPage(button.dataset.playersPage));
+      });
+      $("players-back").addEventListener("click", () => {
+        playersSubpage.hidden = true;
+        playersHub.hidden = false;
+      });
+      document.querySelectorAll("[data-mode]").forEach(button => {
+        button.addEventListener("click", () => {
+          leaderboardMode = button.dataset.mode;
+          document.querySelectorAll("[data-mode]").forEach(item => item.classList.toggle("active", item === button));
+          ratingLoaded = false;
+          loadRating(true);
+        });
+      });
 
       let siteEnabled = true;
 
@@ -1115,7 +1211,7 @@
           nav.hidden = false;
           loadProfile();
           loadMatches();
-          loadRating();
+          // Лидерборд загружается по кнопке внутри раздела «Игроки».
         } catch (error) {
           document.querySelectorAll(".view, nav").forEach(element => {
             element.hidden = true;
@@ -1159,7 +1255,7 @@
           document.querySelectorAll(".view").forEach(view => view.hidden = view.id !== "view-" + button.dataset.tab);
           try { localStorage.setItem("vortex-active-tab", button.dataset.tab); } catch (_) {}
           if (button.dataset.tab === "matches") loadMatches();
-          if (button.dataset.tab === "rating") loadRating();
+          if (button.dataset.tab === "rating") { playersHub.hidden = false; playersSubpage.hidden = true; }
           syncNavIndicator(index);
         });
       });
