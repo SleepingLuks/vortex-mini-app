@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://applies-acceptable-terminals-basin.trycloudflare.com";
+window.FACEIT_API_BASE = "https://actions-this-blast-blogs.trycloudflare.com";
