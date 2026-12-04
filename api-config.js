@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://postcards-necessary-safely-axis.trycloudflare.com";
+window.FACEIT_API_BASE = "https://routing-was-sperm-way.trycloudflare.com";
