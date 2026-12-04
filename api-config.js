@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://meaning-quizzes-unlimited-sword.trycloudflare.com";
+window.FACEIT_API_BASE = "https://full-api-chelsea-islamic.trycloudflare.com";
