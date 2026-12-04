@@ -714,6 +714,175 @@
         }
       }
 
+
+      const PROFILE_MODE_LABELS = {
+        "1v1":"1×1 COMPACT", "4v4":"4×4 BOMB", "5v5":"5×5 BOMB",
+        "melee1v1":"РЕЗНЯ 1×1", "melee2v2":"РЕЗНЯ 2×2"
+      };
+      let managerMatchesPage = 0;
+      let managerMatchesPages = 0;
+      let managerProfileLoaded = false;
+
+      function renderManagerRatings(ratings) {
+        const target = $("manage-ratings");
+        target.replaceChildren();
+        const byMode = new Map((ratings || []).map(item => [item.mode, item]));
+        Object.entries(PROFILE_MODE_LABELS).forEach(([mode, label]) => {
+          const rating = byMode.get(mode) || {};
+          const card = document.createElement("div");
+          card.className = "manage-rating";
+          const title = document.createElement("strong");
+          title.textContent = label;
+          const elo = document.createElement("b");
+          elo.textContent = (Number(rating.elo ?? 1000)).toLocaleString("ru-RU") + " ELO";
+          const detail = document.createElement("small");
+          detail.textContent = (rating.wins || 0) + " побед · " + (rating.losses || 0) + " поражений · " + (rating.games || 0) + " матчей";
+          card.append(title, elo, detail);
+          target.append(card);
+        });
+      }
+
+      async function loadProfileManager() {
+        $("manage-profile-note").textContent = "Загрузка профиля…";
+        try {
+          const data = await api("/api/v1/me");
+          const player = data.player || {};
+          $("manage-nickname").value = player.bs_nickname || "";
+          $("manage-bs-id").value = player.bs_id || "";
+          renderManagerRatings(data.ratings);
+          $("manage-profile-note").textContent = player.is_banned
+            ? "Аккаунт заблокирован: редактирование профиля недоступно."
+            : "Изменения сохраняются в аккаунте BS VORTEX.";
+          $("manage-save-nickname").disabled = Boolean(player.is_banned);
+          $("manage-save-bs-id").disabled = Boolean(player.is_banned);
+          $("manage-upload-avatar").disabled = Boolean(player.is_banned);
+          $("manage-delete-avatar").disabled = Boolean(player.is_banned);
+          managerProfileLoaded = true;
+          await loadManagerMatches(0);
+        } catch (error) {
+          $("manage-profile-note").textContent = error.message || "Не удалось загрузить профиль.";
+          showApiError(error);
+        }
+      }
+
+      async function saveManagerField(field) {
+        const isNick = field === "nickname";
+        const input = $(isNick ? "manage-nickname" : "manage-bs-id");
+        const button = $(isNick ? "manage-save-nickname" : "manage-save-bs-id");
+        const note = $("manage-profile-note");
+        const value = input.value.trim();
+        button.disabled = true;
+        button.textContent = "СОХРАНЕНИЕ…";
+        try {
+          await api(isNick ? "/api/v1/me/nickname" : "/api/v1/me/bs-id", {
+            method: "PATCH",
+            body: isNick ? { nickname: value } : { bs_id: value }
+          });
+          note.textContent = isNick ? "Игровой ник обновлён." : "BS ID обновлён.";
+          await loadProfile();
+        } catch (error) {
+          note.textContent = error.message || "Не удалось сохранить изменения.";
+        } finally {
+          button.disabled = false;
+          button.textContent = isNick ? "СОХРАНИТЬ НИК" : "СОХРАНИТЬ ID";
+        }
+      }
+
+      async function uploadManagerAvatar() {
+        const input = $("manage-avatar-file");
+        const file = input.files && input.files[0];
+        const note = $("manage-avatar-note");
+        if (!file) { note.textContent = "Сначала выбери изображение."; return; }
+        if (file.size > 5 * 1024 * 1024) { note.textContent = "Файл больше 5 МБ."; return; }
+        const button = $("manage-upload-avatar");
+        button.disabled = true;
+        button.textContent = "ЗАГРУЗКА…";
+        try {
+          const formData = new FormData();
+          formData.append("file", file);
+          await api("/api/v1/me/avatar", { method: "POST", formData: formData });
+          input.value = "";
+          note.textContent = "Аватар обновлён.";
+          await loadProfile();
+        } catch (error) {
+          note.textContent = error.message || "Не удалось загрузить аватар.";
+        } finally {
+          button.disabled = false;
+          button.textContent = "ЗАГРУЗИТЬ АВАТАР";
+        }
+      }
+
+      async function deleteManagerAvatar() {
+        const note = $("manage-avatar-note");
+        const button = $("manage-delete-avatar");
+        button.disabled = true;
+        try {
+          await api("/api/v1/me/avatar", { method: "DELETE" });
+          note.textContent = "Пользовательский аватар удалён.";
+          await loadProfile();
+        } catch (error) {
+          note.textContent = error.message || "Не удалось удалить аватар.";
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      async function loadManagerMatches(page = managerMatchesPage) {
+        const target = $("manage-match-history");
+        target.textContent = "Загрузка истории…";
+        try {
+          const data = await api("/api/v1/me/matches?page=" + page);
+          managerMatchesPage = data.page || 0;
+          managerMatchesPages = data.pages || 0;
+          target.replaceChildren();
+          if (!data.history || !data.history.length) {
+            showEmpty(target, "Матчей пока нет", "Матчи появятся здесь.");
+          } else {
+            data.history.forEach(match => {
+              const item = document.createElement("div");
+              item.className = "manage-match";
+              const title = document.createElement("strong");
+              const mode = PROFILE_MODE_LABELS[match.mode] || match.mode || "Матч";
+              const result = match.status === "finished"
+                ? (match.result === "win" ? " · ПОБЕДА" : match.result === "loss" ? " · ПОРАЖЕНИЕ" : " · ЗАВЕРШЁН")
+                : match.status === "pending" ? " · ОЖИДАЕТ РЕЗУЛЬТАТА" : " · " + (match.status || "СТАТУС НЕИЗВЕСТЕН").toUpperCase();
+              title.textContent = "Матч #" + match.id + " · " + mode + result;
+              const detail = document.createElement("small");
+              const opponent = (match.opponents || []).join(", ") || "—";
+              const stats = match.kills !== null || match.deaths !== null
+                ? " · K/D: " + (match.kills || 0) + "/" + (match.deaths || 0)
+                : "";
+              const award = match.award !== null && match.award !== undefined ? " · ELO: " + match.award : "";
+              detail.textContent = "Соперники: " + opponent + " · Счёт: " + (match.score || "—") + stats + award + " · " + (match.date || "");
+              item.append(title, detail);
+              target.append(item);
+            });
+          }
+          $("manage-matches-page").textContent = "Страница " + (managerMatchesPage + 1) + " из " + Math.max(1, managerMatchesPages);
+          $("manage-matches-prev").disabled = managerMatchesPage <= 0;
+          $("manage-matches-next").disabled = managerMatchesPage + 1 >= managerMatchesPages;
+        } catch (error) {
+          target.textContent = error.message || "Не удалось загрузить историю матчей.";
+        }
+      }
+
+      $("profile-manage-open").addEventListener("click", async () => {
+        $("profile-manage-open").hidden = true;
+        $("profile-manage-panel").hidden = false;
+        if (!managerProfileLoaded) await loadProfileManager();
+        else await loadManagerMatches(managerMatchesPage);
+      });
+      $("profile-manage-back").addEventListener("click", () => {
+        $("profile-manage-panel").hidden = true;
+        $("profile-manage-open").hidden = false;
+      });
+      $("manage-save-nickname").addEventListener("click", () => saveManagerField("nickname"));
+      $("manage-save-bs-id").addEventListener("click", () => saveManagerField("bs-id"));
+      $("manage-upload-avatar").addEventListener("click", uploadManagerAvatar);
+      $("manage-delete-avatar").addEventListener("click", deleteManagerAvatar);
+      $("manage-matches-prev").addEventListener("click", () => loadManagerMatches(Math.max(0, managerMatchesPage - 1)));
+      $("manage-matches-next").addEventListener("click", () => loadManagerMatches(managerMatchesPage + 1));
+
       let matchesLoaded = false;
       let matchesLoading = false;
       async function loadMatches() {
