@@ -1217,6 +1217,7 @@
       }
       let currentPlayersPage = "";
       async function loadSocialPage(page) {
+        status.textContent = "";
         currentPlayersPage = page;
         const target = $("players-placeholder");
         target.hidden = false;
@@ -1277,46 +1278,101 @@
             target.append(partyPanel);
             const incoming = socialPanel("ПРИГЛАШЕНИЯ · " + (data.invites || []).length);
             if (!(data.invites || []).length) socialMessage(incoming, "Нет новых приглашений.");
-            data.incoming.forEach(i => incoming.append(socialRow(i.nickname, "Команда #" + i.party_id + " · " + i.members + "/" + i.max_size, [socialButton("ПРИНЯТЬ", "party-accept", i.id)])));
+            (data.invites || []).forEach(i => incoming.append(socialRow(i.bs_nickname || i.display_name || ("Игрок #" + i.from_user_id), "Приглашение в команду", [socialButton("ПРИНЯТЬ", "party-accept", i.id)])));
             target.append(incoming);
           } else if (page === "clans") {
-            const data = await socialCall("/clans", "GET");
+            const [listData, mineData, inviteData] = await Promise.all([
+              socialCall("/clans", "GET"),
+              socialCall("/clans/me", "GET"),
+              socialCall("/clans/invites", "GET")
+            ]);
+
+            const mine = mineData.clan
+              ? {...mineData.clan, members: mineData.members || []}
+              : null;
+            const incoming = Array.isArray(inviteData.invites) ? inviteData.invites : [];
+            const clans = Array.isArray(listData.clans) ? listData.clans : [];
+
             target.replaceChildren();
-            if (!data.mine) {
+
+            if (!mine) {
               const create = socialPanel("СОЗДАТЬ КЛАН");
-              const form = document.createElement("div"); form.className = "social-form";
-              const name = document.createElement("input"); name.maxLength = 32; name.placeholder = "Название клана";
-              const tag = document.createElement("input"); tag.maxLength = 6; tag.placeholder = "ТЕГ (2–6 символов)";
-              const desc = document.createElement("input"); desc.maxLength = 200; desc.placeholder = "Описание (необязательно)";
+              const form = document.createElement("div");
+              form.className = "social-form";
+              const name = document.createElement("input");
+              name.maxLength = 32;
+              name.placeholder = "Название клана";
+              const tag = document.createElement("input");
+              tag.maxLength = 6;
+              tag.placeholder = "ТЕГ (2–6 символов)";
+              const desc = document.createElement("input");
+              desc.maxLength = 200;
+              desc.placeholder = "Описание (необязательно)";
               form.append(name, tag, desc, socialButton("СОЗДАТЬ", "clan-create"));
-              create.append(form); target.append(create);
+              create.append(form);
+              target.append(create);
             } else {
-              const mine = socialPanel("МОЙ КЛАН · [" + data.mine.tag + "] " + data.mine.name); mine.dataset.clanId = String(data.mine.id);
-              socialMessage(mine, data.mine.games + " матчей · " + data.mine.wins + " побед · " + data.mine.losses + " поражений · роль: " + data.mine.role);
-              data.mine.members.forEach(m => mine.append(socialRow((m.role === "leader" ? "♛ " : m.role === "officer" ? "◆ " : "") + m.nickname, m.role + " · " + m.elo + " ELO", m.role !== "leader" && data.mine.role === "leader" ? [socialButton("ИСКЛЮЧИТЬ", "clan-kick", m.user_id, "danger")] : [])));
-              if (["leader","officer"].includes(data.mine.role)) {
-                const inviteForm = document.createElement("div"); inviteForm.className = "social-form social-form-grid";
-                const inviteId = document.createElement("input"); inviteId.type = "number"; inviteId.min = "1"; inviteId.placeholder = "Telegram ID игрока";
-                inviteForm.append(inviteId, socialButton("ПРИГЛАСИТЬ", "clan-invite")); mine.append(inviteForm);
+              const panel = socialPanel("МОЙ КЛАН · [" + mine.tag + "] " + mine.name);
+              panel.dataset.clanId = String(mine.id);
+              socialMessage(
+                panel,
+                (mine.games || 0) + " матчей · " +
+                (mine.wins || 0) + " побед · " +
+                (mine.losses || 0) + " поражений · роль: " + mine.role
+              );
+
+              (mine.members || []).forEach(m => {
+                const actions = [];
+                if (m.role !== "leader" && mine.role === "leader") {
+                  actions.push(socialButton("ИСКЛЮЧИТЬ", "clan-kick", m.user_id, "danger"));
+                }
+                panel.append(socialRow(
+                  (m.role === "leader" ? "♛ " : m.role === "officer" ? "◆ " : "") + m.nickname,
+                  m.role + " · " + m.elo + " ELO",
+                  actions
+                ));
+              });
+
+              if (["leader", "officer"].includes(mine.role)) {
+                const inviteForm = document.createElement("div");
+                inviteForm.className = "social-form social-form-grid";
+                const inviteId = document.createElement("input");
+                inviteId.type = "number";
+                inviteId.min = "1";
+                inviteId.placeholder = "Telegram ID игрока";
+                inviteForm.append(inviteId, socialButton("ПРИГЛАСИТЬ", "clan-invite"));
+                panel.append(inviteForm);
               }
-              mine.append(socialButton("ПОКИНУТЬ КЛАН", "clan-leave", undefined, "danger"));
-              target.append(mine);
+
+              panel.append(socialButton("ПОКИНУТЬ КЛАН", "clan-leave", undefined, "danger"));
+              target.append(panel);
             }
-            const invites = socialPanel("ПРИГЛАШЕНИЯ · " + data.incoming.length);
-            if (!data.incoming.length) socialMessage(invites, "Нет приглашений.");
-            data.incoming.forEach(i => invites.append(socialRow("[" + i.tag + "] " + i.name, "От: " + i.from, [socialButton("ПРИНЯТЬ", "clan-accept", i.id)])));
-            target.append(invites);
-            if (data.join_requests?.length) {
-              const requests = socialPanel("ЗАЯВКИ НА ВСТУПЛЕНИЕ · " + data.join_requests.length);
-              data.join_requests.forEach(i => requests.append(socialRow(i.nickname, "[" + i.tag + "] " + i.name, [socialButton("ПРИНЯТЬ", "clan-join-accept", i.id), socialButton("ОТКЛОНИТЬ", "clan-join-reject", i.id, "danger")])));
-              target.append(requests);
-            }
+
+            const invitesPanel = socialPanel("ПРИГЛАШЕНИЯ · " + incoming.length);
+            if (!incoming.length) socialMessage(invitesPanel, "Нет приглашений.");
+
+            incoming.forEach(i => invitesPanel.append(socialRow(
+              "[" + i.tag + "] " + i.name,
+              "Приглашение в клан",
+              [socialButton("ПРИНЯТЬ", "clan-accept", i.id)]
+            )));
+            target.append(invitesPanel);
+
             const browse = socialPanel("ПОИСК КЛАНОВ");
-            const searchForm = document.createElement("div"); searchForm.className = "social-form social-form-grid";
-            const query = document.createElement("input"); query.placeholder = "Название или тег";
+            const searchForm = document.createElement("div");
+            searchForm.className = "social-form social-form-grid";
+            const query = document.createElement("input");
+            query.placeholder = "Название или тег";
             searchForm.append(query, socialButton("НАЙТИ", "clan-search"));
             browse.append(searchForm);
-            (data.clans || []).forEach(c => browse.append(socialRow("[" + c.tag + "] " + c.name, c.members + "/" + c.max_members + " участников · " + c.games + " матчей", data.mine ? [] : [socialButton("ПОДАТЬ ЗАЯВКУ", "clan-join", c.id)])));
+
+            if (!clans.length) socialMessage(browse, "Пока нет доступных кланов.");
+
+            clans.forEach(c => browse.append(socialRow(
+              "[" + c.tag + "] " + c.name,
+              c.members + "/" + c.max_members + " участников · " + c.games + " матчей",
+              []
+            )));
             target.append(browse);
           }
           target.querySelectorAll("button[data-social-action]").forEach(button => {
@@ -1353,12 +1409,13 @@
                 const found = await socialCall("/clans?q=" + encodeURIComponent(q), "GET");
                 const panel = button.closest(".social-panel");
                 panel.querySelectorAll(".social-row").forEach(row => row.remove());
-                (found.clans || []).forEach(c => {
-                  const row = socialRow("[" + c.tag + "] " + c.name, c.members + "/" + c.max_members + " участников · " + c.games + " матчей", found.mine ? [] : [socialButton("ПОДАТЬ ЗАЯВКУ", "clan-join", c.id)]);
-                  panel.append(row);
-                  const joinButton = row.querySelector("button[data-social-action='clan-join']");
-                  if (joinButton) joinButton.addEventListener("click", () => runSocialAction("/clans/" + c.id + "/join"));
-                });
+                const clans = Array.isArray(found.clans) ? found.clans : [];
+                if (!clans.length) socialMessage(panel, "Кланы не найдены.");
+                clans.forEach(c => panel.append(socialRow(
+                  "[" + c.tag + "] " + c.name,
+                  c.members + "/" + c.max_members + " участников · " + c.games + " матчей",
+                  []
+                )));
               }
             });
           });
