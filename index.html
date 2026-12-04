@@ -267,9 +267,33 @@
     </section>
 
 <section id="view-settings" class="view" hidden>
-      <div class="eyebrow">PREFERENCES</div>
-      <div class="section-title"><h2>НАСТРОЙКИ</h2></div>
-      <div class="empty-state"><strong>Настройки</strong><span>Здесь появятся параметры приложения.</span></div>
+      <div class="eyebrow">VORTEX CONFIGURATION</div>
+      <div class="section-title"><h2>НАСТРОЙКИ</h2><span>SETTINGS</span></div>
+      <div class="empty" id="settings-info">Настройки Mini App</div>
+      <section class="admin-panel" id="admin-panel" hidden>
+        <div class="admin-head">
+          <div>
+            <div class="admin-title">VORTEX CONTROL</div>
+            <div class="admin-caption">Управление доступом к Mini App</div>
+          </div>
+          <span class="you-tag">ADMIN</span>
+        </div>
+        <div class="admin-state" id="admin-site-state">
+          <i></i><span id="admin-site-label">Проверка состояния…</span>
+        </div>
+        <button class="admin-toggle" id="admin-site-toggle" type="button" disabled>
+          ЗАГРУЗКА…
+        </button>
+
+        <div class="admin-managers">
+          <div class="admin-managers-title">УПРАВЛЕНИЕ АДМИНАМИ</div>
+          <div class="admin-add-row">
+            <input id="admin-new-id" type="number" min="1" placeholder="Telegram ID нового админа">
+            <button id="admin-add-button" type="button">ДОБАВИТЬ</button>
+          </div>
+          <div id="admin-list" class="admin-list">Загрузка списка…</div>
+        </div>
+      </section>
     </section>
 
     <nav>
