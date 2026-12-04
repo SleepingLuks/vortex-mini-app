@@ -51,11 +51,11 @@
     #avatar-inner img{width:100%;height:100%;object-fit:cover;display:block}
     #avatar-inner span{font-weight:800;font-size:26px;color:#cfd6ff}
     .info{grid-area:info;min-width:0}
-    .idline{display:flex;align-items:center;gap:8px;min-width:0;margin-bottom:5px}
+    .idline{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;margin-top:6px;margin-bottom:0}
     .tag{font-size:9px;font-weight:800;letter-spacing:.14em;color:#b99cf5;border:1px solid rgba(150,115,230,.4);border-radius:99px;padding:3px 8px;flex:none}
-    .hint{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+    .hint{font-size:11px;color:var(--muted);overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;min-width:0}
     .player{font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
-    .elo-pill{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;margin-top:8px;padding:5px 13px;border-radius:99px;border:1px solid rgba(140,110,215,.3);background:rgba(38,32,62,.62);font-weight:800;font-size:15px;line-height:1;white-space:nowrap;color:#c7b6e8;position:relative}
+    .elo-pill{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;margin-top:14px;padding:5px 13px;border-radius:99px;border:1px solid rgba(140,110,215,.3);background:rgba(38,32,62,.62);font-weight:800;font-size:15px;line-height:1;white-space:nowrap;color:#c7b6e8;position:relative}
     .elo-gradient-text{display:inline-block;flex:none;font:inherit;line-height:1;letter-spacing:-.025em;background-image:linear-gradient(100deg,#c4a0ff 0%,var(--elo-level-color,#8f86b8) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 5px rgba(160,120,230,.28))}
     .elo-pill:before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(190,155,245,.08);pointer-events:none}
     .prog{grid-area:bar}
@@ -224,7 +224,7 @@
       header{gap:16px;padding-bottom:18px;margin-bottom:22px}.mark svg{width:64px;height:58px}.brand-text b{font-size:38px}.brand-text span{font-size:27px}.tagline{display:flex}.status{padding:11px 20px;font-size:15px}.status i{width:12px;height:12px}
       .profile{grid-template-columns:150px minmax(0,1fr) 190px;grid-template-areas:"avatar info ring" "avatar bar ring";gap:14px 30px;padding:26px 30px;margin-bottom:18px}
       .avatar{width:150px;height:150px;padding:4px}#avatar-inner span{font-size:56px}
-      .tag{font-size:10px}.hint{font-size:12px}.player{font-size:34px}.elo-pill{font-size:24px;padding:7px 20px;margin-top:10px}
+      .tag{font-size:10px}.hint{font-size:12px}.player{font-size:34px}.elo-pill{font-size:24px;padding:7px 20px;margin-top:16px}
       .prog-label{font-size:14px}.bar{height:34px;padding:4px}
       .ring{--rs:176px;--rt:16px}.lvl{font-size:21px}.next{font-size:13px}.ringwrap{gap:8px}
       .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -302,8 +302,8 @@
       <section class="profile">
         <div class="avatar"><div id="avatar-inner"></div></div>
         <div class="info">
-          <div class="idline"><span class="tag" id="faceit-id">FACEIT</span><span class="hint" id="player-id">Подключаем Telegram…</span></div>
           <div class="player" id="player-name">Загрузка профиля</div>
+          <div class="idline"><span class="tag" id="faceit-id">FACEIT</span><span class="hint" id="player-id">Подключаем Telegram…</span></div>
           <span class="elo-pill"><span id="rating-text" class="elo-gradient-text" aria-label="elo">— ELO</span></span>
         </div>
         <div class="prog">
