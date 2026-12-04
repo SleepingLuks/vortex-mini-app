@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://tile-hint-mean-born.trycloudflare.com";
+window.FACEIT_API_BASE = "https://prove-insurance-requesting-stocks.trycloudflare.com";
