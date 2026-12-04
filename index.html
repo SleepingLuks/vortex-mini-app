@@ -125,8 +125,8 @@
     .admin-list-item{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(15,13,29,.45);font-size:11px;color:var(--white)}
     .admin-list-item small{color:var(--muted)}
     /* nav */
-    nav{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(calc(100% - 32px),968px);margin:0;padding:8px;border-radius:20px;background:rgba(24,21,42,.9);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.28);isolation:isolate;overflow:hidden}
-    nav:before{content:"";position:absolute;z-index:0;top:8px;bottom:8px;left:8px;width:var(--indicator-width,calc((100% - 34px)/3));border:1px solid rgba(160,120,240,.55);border-radius:14px;background:linear-gradient(160deg,rgba(110,68,200,.46),rgba(60,36,110,.48));box-shadow:0 0 18px rgba(130,80,230,.28),inset 0 0 12px rgba(180,140,255,.08);transform:translateX(var(--indicator-offset,0px));transition:transform .32s cubic-bezier(.2,.85,.25,1),width .25s ease}nav:not(.indicator-ready):before{transition:none}
+    nav{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(calc(100% - 32px),968px);margin:0;padding:8px;border-radius:20px;background:rgba(24,21,42,.9);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.28);isolation:isolate;overflow:hidden}
+    nav:before{content:"";position:absolute;z-index:0;top:8px;bottom:8px;left:8px;width:var(--indicator-width,calc((100% - 42px)/4));border:1px solid rgba(160,120,240,.55);border-radius:14px;background:linear-gradient(160deg,rgba(110,68,200,.46),rgba(60,36,110,.48));box-shadow:0 0 18px rgba(130,80,230,.28),inset 0 0 12px rgba(180,140,255,.08);transform:translateX(var(--indicator-offset,0px));transition:transform .32s cubic-bezier(.2,.85,.25,1),width .25s ease}nav:not(.indicator-ready):before{transition:none}
     button.navitem{font-family:inherit;cursor:pointer;position:relative;z-index:1;min-width:0;min-height:56px;border:1px solid transparent;background:transparent;border-radius:14px;padding:8px 4px;text-align:center;color:#a9a5c6;font-size:11px;font-weight:700;transform:none;transition:color .18s ease,filter .18s ease;will-change:filter}
     button.navitem:active{transform:none;filter:brightness(1.3)}
     .navitem i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;line-height:22px;margin-bottom:4px;transform:translateY(0) scale(1);transition:transform .24s cubic-bezier(.2,.85,.25,1),text-shadow .2s ease}
@@ -222,6 +222,30 @@
       <div class="section-title"><h2>ПОСЛЕДНИЕ МАТЧИ</h2><span>HISTORY</span></div>
       <div class="list" id="recent-matches"><div class="empty"><strong>Загрузка истории…</strong></div></div>
 
+
+    </section>
+
+    <section id="view-matches" class="view" hidden>
+      <div class="eyebrow">MATCH CENTER</div>
+      <div class="section-title"><h2>АКТИВНАЯ ДУЭЛЬ</h2><span>LIVE</span></div>
+      <div class="empty" id="matches-active"><strong>Загрузка…</strong></div>
+      <div class="section-title"><h2>ИСТОРИЯ МАТЧЕЙ</h2><span>LAST 20</span></div>
+      <div class="list" id="matches-history"><div class="empty"><strong>Загрузка истории…</strong></div></div>
+    </section>
+
+    <section id="view-rating" class="view" hidden>
+      <div class="eyebrow">COMPETITIVE RANKING</div>
+      <div class="section-title"><h2>ЛИДЕРБОРД</h2><span>TOP 50</span></div>
+      <label class="leaderboard-search" aria-label="Поиск игрока">
+        <input id="leaderboard-search" type="search" placeholder="Найти игрока..." autocomplete="off" spellcheck="false">
+      </label>
+      <div class="list" id="leaderboard-list" aria-live="polite"></div>
+    </section>
+
+    <section id="view-settings" class="view" hidden>
+      <div class="eyebrow">VORTEX CONFIGURATION</div>
+      <div class="section-title"><h2>НАСТРОЙКИ</h2><span>SETTINGS</span></div>
+      <div class="empty" id="settings-info">Настройки Mini App</div>
       <section class="admin-panel" id="admin-panel" hidden>
         <div class="admin-head">
           <div>
@@ -249,27 +273,11 @@
       </section>
     </section>
 
-    <section id="view-matches" class="view" hidden>
-      <div class="eyebrow">MATCH CENTER</div>
-      <div class="section-title"><h2>АКТИВНАЯ ДУЭЛЬ</h2><span>LIVE</span></div>
-      <div class="empty" id="matches-active"><strong>Загрузка…</strong></div>
-      <div class="section-title"><h2>ИСТОРИЯ МАТЧЕЙ</h2><span>LAST 20</span></div>
-      <div class="list" id="matches-history"><div class="empty"><strong>Загрузка истории…</strong></div></div>
-    </section>
-
-    <section id="view-rating" class="view" hidden>
-      <div class="eyebrow">COMPETITIVE RANKING</div>
-      <div class="section-title"><h2>ЛИДЕРБОРД</h2><span>TOP 50</span></div>
-      <label class="leaderboard-search" aria-label="Поиск игрока">
-        <input id="leaderboard-search" type="search" placeholder="Найти игрока..." autocomplete="off" spellcheck="false">
-      </label>
-      <div class="list" id="leaderboard-list" aria-live="polite"></div>
-    </section>
-
     <nav>
       <button class="navitem active" type="button" data-tab="profile"><i class="profile-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><defs><linearGradient id="profile-person-gradient" x1="4" y1="3" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#d9b7ff"/><stop offset=".55" stop-color="currentColor"/><stop offset="1" stop-color="#8d79d8"/></linearGradient></defs><circle cx="12" cy="7.4" r="3.35" fill="url(#profile-person-gradient)" fill-opacity=".2" stroke="url(#profile-person-gradient)" stroke-width="1.65"/><path d="M4.15 20.4c.48-4.12 3.45-6.65 7.85-6.65s7.37 2.53 7.85 6.65H4.15Z" fill="url(#profile-person-gradient)" fill-opacity=".17" stroke="url(#profile-person-gradient)" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.25 15.15c1.05.75 2.28 1.12 3.75 1.12s2.7-.37 3.75-1.12" stroke="url(#profile-person-gradient)" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/></svg></i>Профиль</button>
       <button class="navitem" type="button" data-tab="matches"><i class="matches-clock-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><defs><linearGradient id="matches-clock-gradient" x1="4" y1="3" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#d9b7ff"/><stop offset=".55" stop-color="currentColor"/><stop offset="1" stop-color="#8d79d8"/></linearGradient></defs><circle cx="12" cy="12" r="8.65" fill="url(#matches-clock-gradient)" fill-opacity=".13" stroke="url(#matches-clock-gradient)" stroke-width="1.65"/><path d="M12 6.8v5.45l3.55 2.15" stroke="url(#matches-clock-gradient)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.1 2.9 6.6 4.4M15.9 2.9l1.5 1.5" stroke="url(#matches-clock-gradient)" stroke-width="1.45" stroke-linecap="round" opacity=".8"/></svg></i>Матчи</button>
       <button class="navitem" type="button" data-tab="rating"><i>♛</i>Рейтинг</button>
+      <button class="navitem" type="button" data-tab="settings"><i>⚙</i>Настройки</button>
     </nav>
     <div class="api-note" id="api-status">Подключение к FACEIT API…</div>
     <div class="foot">VORTEX <span>ESPORTS</span><small>UNOFFICIAL COMMUNITY PROJECT</small></div>
