@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://advocate-agenda-adjustment-button.trycloudflare.com";
+window.FACEIT_API_BASE = "https://malpractice-beliefs-utility-kennedy.trycloudflare.com";
