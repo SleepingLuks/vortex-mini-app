@@ -142,8 +142,8 @@
     .admin-list-item{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(15,13,29,.45);font-size:11px;color:var(--white)}
     .admin-list-item small{color:var(--muted)}
     /* unified press feedback for all action buttons */
-    button:not(.navitem):not(:disabled){transition:transform .14s cubic-bezier(.2,.8,.2,1),filter .14s ease,box-shadow .14s ease}
-    button:not(.navitem):not(:disabled):active{transform:scale(.975);filter:brightness(1.18)}
+    button:not(.navitem):not(:disabled){transition:transform .14s cubic-bezier(.2,.8,.2,1),filter .14s ease,box-shadow .14s ease;touch-action:manipulation}
+    button:not(.navitem):not(:disabled):active,button:not(.navitem):not(:disabled).tap-pressed{transform:scale(.975);filter:brightness(1.18)}
     button:not(.navitem):not(:disabled):focus-visible{outline:2px solid rgba(185,156,245,.72);outline-offset:3px}
     @media(prefers-reduced-motion:reduce){button:not(.navitem):not(:disabled){transition:filter .14s ease}}
 
@@ -155,8 +155,8 @@
     .navitem i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;line-height:22px;margin-bottom:4px;transform:translateY(0) scale(1);transition:transform .24s cubic-bezier(.2,.85,.25,1),text-shadow .2s ease}
     .navitem .swords-icon svg{display:block;width:20px;height:20px;overflow:visible}
     .navitem .players-nav-icon svg{display:block;width:26px;height:26px;overflow:visible;flex:none}
-    .navitem .settings-nav-icon{width:24px;height:24px;line-height:0;transform:translateY(0)}
-    .navitem .settings-nav-icon svg{display:block;width:24px;height:24px;overflow:visible;flex:none;transform:translateY(1px)}
+    .navitem .settings-nav-icon{width:26px;height:26px;line-height:0;transform:translateY(0)}
+    .navitem .settings-nav-icon svg{display:block;width:26px;height:26px;overflow:visible;flex:none;transform:translateY(2px) scale(1.04)}
     .navitem[data-tab="rating"] i{background:linear-gradient(135deg,#d9b7ff 0%,#a98be8 55%,#8d79d8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px rgba(169,139,232,.58))}
     .navitem[data-tab="settings"] i svg{filter:drop-shadow(0 0 4px rgba(169,139,232,.38))}
     .navitem.active{border-color:transparent;background:transparent;color:#fff;transform:none;text-shadow:0 0 12px rgba(210,180,255,.45);filter:brightness(1.12)}
@@ -1263,6 +1263,16 @@
           showApiError(error);
         }
       }
+
+      // Touch devices do not reliably display :active feedback; mirror it with pointer events.
+      document.querySelectorAll("button:not(.navitem):not(:disabled)").forEach(button => {
+        button.addEventListener("pointerdown", () => button.classList.add("tap-pressed"));
+        const release = () => button.classList.remove("tap-pressed");
+        button.addEventListener("pointerup", release);
+        button.addEventListener("pointercancel", release);
+        button.addEventListener("pointerleave", release);
+        button.addEventListener("blur", release);
+      });
 
       const nav = document.querySelector("nav");
       const navButtons = [...document.querySelectorAll("[data-tab]")];
