@@ -354,7 +354,6 @@
           <label class="leaderboard-search" aria-label="Поиск игрока">
             <input id="players-search-input" type="search" minlength="2" maxlength="32" placeholder="Ник или Block Strike ID..." autocomplete="off" spellcheck="false">
           </label>
-          <button id="players-search-button" class="manage-button" type="button">НАЙТИ ИГРОКОВ</button>
           <div class="list" id="players-search-results" aria-live="polite"></div>
         </div>
         <div id="players-placeholder" class="empty" hidden></div>
@@ -1093,19 +1092,21 @@
           $("players-placeholder").textContent = messages[page];
         }
       }
+      let playersSearchTimer = null;
+      let playersSearchRequest = 0;
       async function searchPlayers() {
-        const input = $("players-search-input");
-        const query = input.value.trim();
+        const query = $("players-search-input").value.trim();
         const list = $("players-search-results");
+        const requestId = ++playersSearchRequest;
         if (query.length < 2) {
-          showEmpty(list, "Нужно минимум 2 символа", "Введи игровой ник или Block Strike ID.");
+          list.replaceChildren();
+          if (query.length) showEmpty(list, "Нужно минимум 2 символа", "Продолжай вводить ник или Block Strike ID.");
           return;
         }
-        $("players-search-button").disabled = true;
-        $("players-search-button").textContent = "ПОИСК…";
         list.innerHTML = '<div class="empty"><strong>Ищем игроков…</strong></div>';
         try {
           const data = await api("/api/v1/players/search?q=" + encodeURIComponent(query));
+          if (requestId !== playersSearchRequest || $("players-search-input").value.trim() !== query) return;
           list.replaceChildren();
           (data.players || []).forEach(player => {
             const card = document.createElement("div");
@@ -1121,16 +1122,21 @@
           });
           if (!list.children.length) showEmpty(list, "Игроки не найдены", "Проверь написание ника или ID.");
         } catch (error) {
+          if (requestId !== playersSearchRequest) return;
           showApiError(error);
           showEmpty(list, "Не удалось выполнить поиск", error.message || "Попробуй ещё раз.");
-        } finally {
-          $("players-search-button").disabled = false;
-          $("players-search-button").textContent = "НАЙТИ ИГРОКОВ";
         }
       }
-      $("players-search-button").addEventListener("click", searchPlayers);
-      $("players-search-input").addEventListener("keydown", event => {
-        if (event.key === "Enter") searchPlayers();
+      $("players-search-input").addEventListener("input", () => {
+        clearTimeout(playersSearchTimer);
+        const query = $("players-search-input").value.trim();
+        playersSearchRequest++;
+        if (query.length < 2) {
+          $("players-search-results").replaceChildren();
+          if (query.length) showEmpty($("players-search-results"), "Нужно минимум 2 символа", "Продолжай вводить ник или Block Strike ID.");
+          return;
+        }
+        playersSearchTimer = setTimeout(searchPlayers, 250);
       });
 
       document.querySelectorAll("[data-players-page]").forEach(button => {
