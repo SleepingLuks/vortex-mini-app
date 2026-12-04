@@ -1281,16 +1281,18 @@
             (data.invites || []).forEach(i => incoming.append(socialRow(i.bs_nickname || i.display_name || ("Игрок #" + i.from_user_id), "Приглашение в команду", [socialButton("ПРИНЯТЬ", "party-accept", i.id)])));
             target.append(incoming);
           } else if (page === "clans") {
-            const [listData, mineData, inviteData] = await Promise.all([
+            const [listData, mineData, inviteData, requestData] = await Promise.all([
               socialCall("/clans", "GET"),
               socialCall("/clans/me", "GET"),
-              socialCall("/clans/invites", "GET")
+              socialCall("/clans/invites", "GET"),
+              socialCall("/clans/requests", "GET")
             ]);
 
             const mine = mineData.clan
               ? {...mineData.clan, members: mineData.members || []}
               : null;
             const incoming = Array.isArray(inviteData.invites) ? inviteData.invites : [];
+            const joinRequests = Array.isArray(requestData.requests) ? requestData.requests : [];
             const clans = Array.isArray(listData.clans) ? listData.clans : [];
 
             target.replaceChildren();
@@ -1358,6 +1360,20 @@
             )));
             target.append(invitesPanel);
 
+            if (mine && ["leader", "officer"].includes(mine.role)) {
+              const requestsPanel = socialPanel("ЗАЯВКИ НА ВСТУПЛЕНИЕ · " + joinRequests.length);
+              if (!joinRequests.length) socialMessage(requestsPanel, "Новых заявок нет.");
+              joinRequests.forEach(r => requestsPanel.append(socialRow(
+                r.nickname || ("Игрок #" + r.user_id),
+                "[" + r.tag + "] " + r.name,
+                [
+                  socialButton("ПРИНЯТЬ", "clan-join-accept", r.id),
+                  socialButton("ОТКЛОНИТЬ", "clan-join-reject", r.id, "danger")
+                ]
+              )));
+              target.append(requestsPanel);
+            }
+
             const browse = socialPanel("ПОИСК КЛАНОВ");
             const searchForm = document.createElement("div");
             searchForm.className = "social-form social-form-grid";
@@ -1368,11 +1384,16 @@
 
             if (!clans.length) socialMessage(browse, "Пока нет доступных кланов.");
 
-            clans.forEach(c => browse.append(socialRow(
-              "[" + c.tag + "] " + c.name,
-              c.members + "/" + c.max_members + " участников · " + c.games + " матчей",
-              []
-            )));
+            clans.forEach(c => {
+              const actions = (!mine && c.join_type !== "closed")
+                ? [socialButton("ЗАПРОСИТЬ ВСТУПЛЕНИЕ", "clan-join", c.id)]
+                : [];
+              browse.append(socialRow(
+                "[" + c.tag + "] " + c.name,
+                c.members + "/" + c.max_members + " участников · " + c.games + " матчей",
+                actions
+              ));
+            });
             target.append(browse);
           }
           target.querySelectorAll("button[data-social-action]").forEach(button => {
@@ -1390,18 +1411,18 @@
               if (action === "party-invite") return runSocialAction("/party/invite", {user_id:Number(value)});
               if (action === "party-accept") return runSocialAction("/party/invites/" + id + "/accept");
               if (action === "party-leave") return runSocialAction("/party/leave");
-              if (action === "party-kick") return showApiError(new Error("Исключение из пати пока не подключено"));
-              if (action === "party-disband") return showApiError(new Error("Роспуск пати пока не подключён"));
-              if (action === "party-transfer") return showApiError(new Error("Передача лидерства пока не подключена"));
+              if (action === "party-kick") return runSocialAction("/party/kick", {user_id:id});
+              if (action === "party-disband") return runSocialAction("/party/disband");
+              if (action === "party-transfer") return runSocialAction("/party/transfer", {user_id:id});
               if (action === "clan-create") {
                 const inputs = button.parentElement.querySelectorAll("input");
                 return runSocialAction("/clans", {name:inputs[0].value,tag:inputs[1].value,description:inputs[2].value});
               }
               if (action === "clan-accept") return runSocialAction("/clans/invites/" + id + "/accept");
               if (action === "clan-invite") return runSocialAction("/clans/" + (button.closest(".social-panel")?.dataset.clanId || "") + "/invite", {user_id:Number(value)});
-              if (action === "clan-join") return showApiError(new Error("Вступление в клан пока не подключено"));
-              if (action === "clan-join-accept") return showApiError(new Error("Заявки на вступление пока не подключены"));
-              if (action === "clan-join-reject") return showApiError(new Error("Заявки на вступление пока не подключены"));
+              if (action === "clan-join") return runSocialAction("/clans/" + id + "/join");
+              if (action === "clan-join-accept") return runSocialAction("/clans/requests/" + id + "/accept");
+              if (action === "clan-join-reject") return runSocialAction("/clans/requests/" + id + "/reject");
               if (action === "clan-leave") return runSocialAction("/clans/leave");
               if (action === "clan-kick") return runSocialAction("/clans/" + (button.closest(".social-panel")?.dataset.clanId || "") + "/kick", {user_id:id});
               if (action === "clan-search") {
@@ -1411,11 +1432,16 @@
                 panel.querySelectorAll(".social-row").forEach(row => row.remove());
                 const clans = Array.isArray(found.clans) ? found.clans : [];
                 if (!clans.length) socialMessage(panel, "Кланы не найдены.");
-                clans.forEach(c => panel.append(socialRow(
-                  "[" + c.tag + "] " + c.name,
-                  c.members + "/" + c.max_members + " участников · " + c.games + " матчей",
-                  []
-                )));
+                clans.forEach(c => {
+                  const actions = c.join_type !== "closed"
+                    ? [socialButton("ЗАПРОСИТЬ ВСТУПЛЕНИЕ", "clan-join", c.id)]
+                    : [];
+                  panel.append(socialRow(
+                    "[" + c.tag + "] " + c.name,
+                    c.members + "/" + c.max_members + " участников · " + c.games + " матчей",
+                    actions
+                  ));
+                });
               }
             });
           });
