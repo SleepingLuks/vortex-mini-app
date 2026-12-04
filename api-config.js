@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://speeds-oven-rev-husband.trycloudflare.com";
+window.FACEIT_API_BASE = "https://archives-main-convenience-ins.trycloudflare.com";
