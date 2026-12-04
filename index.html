@@ -803,7 +803,7 @@
         } else {
           addButton("СОХРАНИТЬ", "primary", () => saveManagerField(field));
           addButton("ОТМЕНИТЬ", "secondary", () => {
-            input.value = managerOriginal[field];
+            input.value = managerOriginal[isNick ? "nickname" : "bs_id"];
             setManagerFieldMode(field, false);
           });
         }
@@ -850,7 +850,7 @@
             method: "PATCH",
             body: isNick ? { nickname: value } : { bs_id: value }
           });
-          managerOriginal[field] = value;
+          managerOriginal[isNick ? "nickname" : "bs_id"] = value;
           setManagerFieldMode(field, false);
           note.textContent = isNick ? "Игровой ник обновлён." : "BS ID обновлён.";
           await loadProfile();
