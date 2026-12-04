@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://bridge-characteristic-careers-prairie.trycloudflare.com";
+window.FACEIT_API_BASE = "https://adjacent-annie-mai-leonard.trycloudflare.com";
