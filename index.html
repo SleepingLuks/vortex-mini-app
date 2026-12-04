@@ -348,22 +348,30 @@
         history.forEach(item => target.append(matchCard(item)));
       }
 
-      function renderActive(target, match) {
-        if (!match) {
-          showEmpty(target, "Нет активной дуэли", "Когда начнётся матч, он появится здесь.");
+      function renderActive(target, match, queue) {
+        if (!match && !queue) {
+          showEmpty(target, "Нет активной дуэли", "Когда начнётся матч или поиск, он появится здесь.");
           return;
         }
         target.className = "rowcard";
         target.replaceChildren();
         const left = document.createElement("div");
         const title = document.createElement("strong");
-        title.textContent = "Матч #" + match.match_id + " · " + (match.ranked ? "Рейтинговый" : "Обычный");
         const detail = document.createElement("small");
-        detail.textContent = "Противник: " + match.opponent + " · " + match.region + " · " + match.map;
-        left.append(title, detail);
         const right = document.createElement("div");
         right.className = "rowvalue";
-        right.textContent = match.status === "active" ? "В ИГРЕ" : "ОЖИДАНИЕ";
+
+        if (!match && queue) {
+          title.textContent = "ПОИСК СОПЕРНИКА";
+          detail.textContent = queue.mode_name + " · " + queue.players + " / " + queue.required + " игроков";
+          right.textContent = "ПОИСК";
+        } else {
+          title.textContent = "Матч #" + match.match_id + " · " + (match.ranked ? "Рейтинговый" : "Обычный");
+          detail.textContent = "Противник: " + match.opponent + " · " + match.region + " · " + match.map;
+          right.textContent = match.status === "active" ? "В ИГРЕ" : "ОЖИДАНИЕ";
+        }
+
+        left.append(title, detail);
         target.append(left, right);
       }
 
@@ -554,11 +562,12 @@
       let matchesLoaded = false;
       let matchesLoading = false;
       async function loadMatches() {
-        if (matchesLoaded || matchesLoading) return;
+        if (matchesLoading) return;
         matchesLoading = true;
         try {
           const data = await api("/api/v1/matches");
-          renderActive($("matches-active"), data.active);
+          renderActive($("active-duel"), data.active, data.queue);
+          renderActive($("matches-active"), data.active, data.queue);
           renderHistory($("matches-history"), data.history);
           matchesLoaded = true;
         } catch (error) {
