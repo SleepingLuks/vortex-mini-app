@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
   <meta name="theme-color" content="#15131f">
-  <title>VORTEX Esports</title>
+  <title>VORTEX FACEIT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -276,13 +276,13 @@
     <section class="site-lock" id="site-lock" hidden>
       <div class="lock-symbol">⌁</div>
       <h2>ТЕХНИЧЕСКИЕ РАБОТЫ</h2>
-      <p>BS VORTEX временно недоступен.<br>Попробуйте зайти немного позже.</p>
+      <p>VORTEX FACEIT временно недоступен.<br>Попробуйте зайти немного позже.</p>
     </section>
 
     <section id="registration-view" class="registration-view" hidden aria-labelledby="registration-title">
       <div class="registration-kicker">VORTEX PLAYER IDENTITY</div>
       <h1 id="registration-title">Создание профиля</h1>
-      <p class="registration-copy">Укажи игровой ник и ID из Block Strike. Telegram-аккаунт будет автоматически привязан к твоему профилю BS VORTEX.</p>
+      <p class="registration-copy">Укажи игровой ник и ID из Block Strike. Telegram-аккаунт будет автоматически привязан к твоему профилю VORTEX FACEIT.</p>
       <form id="registration-form" class="registration-form" autocomplete="off">
         <label class="registration-field" for="registration-nickname">ИГРОВОЙ НИК
           <input id="registration-nickname" name="nickname" type="text" minlength="2" maxlength="12" required pattern="[A-Za-z0-9_:.\-]+( [A-Za-z0-9_:.\-]+)*" placeholder="Например, Luks0vix" autocapitalize="off" spellcheck="false">
@@ -674,7 +674,7 @@
         } else if (error.message === "OPEN_IN_TELEGRAM") {
           status.textContent = "Открой Mini App через Telegram.";
         } else if (error.status === 404) {
-          status.textContent = "Аккаунт не зарегистрирован в BS VORTEX.";
+          status.textContent = "Аккаунт не зарегистрирован в VORTEX FACEIT.";
           $("player-name").textContent = "Нет регистрации";
         } else if (error.status === 403) {
           status.textContent = "Доступ к FACEIT ограничен.";
@@ -821,7 +821,7 @@
           $("winrate").textContent = p.win_rate + "%";
           applyVortexProfile(p);
 
-          status.textContent = "Данные синхронизированы с BS VORTEX.";
+          status.textContent = "Данные синхронизированы с VORTEX FACEIT.";
           setConnectionState(true);
         } catch (error) {
           setConnectionState(false);
@@ -1225,7 +1225,7 @@
           });
           renderSiteAccess(result.site_enabled);
           status.textContent = result.site_enabled
-            ? "Доступ к BS VORTEX открыт."
+            ? "Доступ к VORTEX FACEIT открыт."
             : "Сайт выключен. Доступ оставлен администраторам.";
         } catch (error) {
           showApiError(error);
@@ -1243,8 +1243,8 @@
         siteConfirmCode = String(bytes[0] % 1000).padStart(3, "0");
         $("site-confirm-code").textContent = siteConfirmCode;
         $("site-confirm-description").textContent = siteEnabled
-          ? "Чтобы выключить BS VORTEX и закрыть доступ обычным игрокам, введи этот код."
-          : "Чтобы снова открыть доступ к BS VORTEX, введи этот код.";
+          ? "Чтобы выключить VORTEX FACEIT и закрыть доступ обычным игрокам, введи этот код."
+          : "Чтобы снова открыть доступ к VORTEX FACEIT, введи этот код.";
         $("site-confirm-error").textContent = "";
         input.value = "";
         modal.hidden = false;
@@ -1396,7 +1396,7 @@
               element.hidden = true;
             });
             setConnectionState(false);
-            status.textContent = "BS VORTEX временно недоступен.";
+            status.textContent = "VORTEX FACEIT временно недоступен.";
             return;
           }
 
@@ -1423,7 +1423,7 @@
           $("site-lock").hidden = false;
           if (error.message === "ACCOUNT_BANNED") {
             $("site-lock").querySelector("h2").textContent = "ДОСТУП ЗАБЛОКИРОВАН";
-            $("site-lock").querySelector("p").textContent = "Этот аккаунт ограничен в BS VORTEX. Обратись к администрации.";
+            $("site-lock").querySelector("p").textContent = "Этот аккаунт ограничен в VORTEX FACEIT. Обратись к администрации.";
           } else {
             $("site-lock").querySelector("h2").textContent = "НЕТ СОЕДИНЕНИЯ С API";
             $("site-lock").querySelector("p").textContent = "Не удалось проверить доступ. Перезапусти Mini App позже.";
