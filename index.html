@@ -1238,7 +1238,7 @@
       $("site-confirm-cancel").addEventListener("click", closeSiteConfirm);
       $("site-confirm-submit").addEventListener("click", submitSiteConfirm);
       $("site-confirm-input").addEventListener("input", event => {
-        event.target.value = event.target.value.replace(/\\D/g, "").slice(0, 3);
+        event.target.value = event.target.value.replace(/\D/g, "").slice(0, 3);
         $("site-confirm-error").textContent = "";
       });
       $("site-confirm-input").addEventListener("keydown", event => {
