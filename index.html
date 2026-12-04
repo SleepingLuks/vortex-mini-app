@@ -1322,29 +1322,29 @@
               const id = Number(button.dataset.socialId || 0);
               const input = button.parentElement?.parentElement?.querySelector("input");
               const value = input?.value?.trim();
-              if (action === "friend-send") return runSocialAction("/friends/requests", {target_user_id:Number(value)});
+              if (action === "friend-send") return runSocialAction("/friends/requests", {user_id:Number(value)});
               if (action === "friend-accept") return runSocialAction("/friends/requests/" + id + "/accept");
               if (action === "friend-reject") return runSocialAction("/friends/requests/" + id + "/reject");
-              if (action === "friend-cancel") return runSocialAction("/friends/requests/" + id + "/cancel");
+              if (action === "friend-cancel") return showApiError(new Error("Отмена заявки пока не поддерживается API"));
               if (action === "friend-remove") return runSocialAction("/friends/" + id, undefined, "DELETE");
-              if (action === "party-create") return runSocialAction("/party", {max_size:5});
-              if (action === "party-invite") return runSocialAction("/party/invites", {target_user_id:Number(value)});
+              if (action === "party-create") return runSocialAction("/party/create", {max_size:5});
+              if (action === "party-invite") return runSocialAction("/party/invite", {user_id:Number(value)});
               if (action === "party-accept") return runSocialAction("/party/invites/" + id + "/accept");
               if (action === "party-leave") return runSocialAction("/party/leave");
-              if (action === "party-kick") return runSocialAction("/party/kick", {target_user_id:id});
-              if (action === "party-disband") return runSocialAction("/party/disband");
-              if (action === "party-transfer") return runSocialAction("/party/transfer", {new_leader_id:id});
+              if (action === "party-kick") return showApiError(new Error("Исключение из пати пока не подключено"));
+              if (action === "party-disband") return showApiError(new Error("Роспуск пати пока не подключён"));
+              if (action === "party-transfer") return showApiError(new Error("Передача лидерства пока не подключена"));
               if (action === "clan-create") {
                 const inputs = button.parentElement.querySelectorAll("input");
                 return runSocialAction("/clans", {name:inputs[0].value,tag:inputs[1].value,description:inputs[2].value});
               }
               if (action === "clan-accept") return runSocialAction("/clans/invites/" + id + "/accept");
-              if (action === "clan-invite") return runSocialAction("/clans/" + (button.closest(".social-panel")?.dataset.clanId || "") + "/invites", {target_user_id:Number(value)});
-              if (action === "clan-join") return runSocialAction("/clans/" + id + "/join");
-              if (action === "clan-join-accept") return runSocialAction("/clans/join-requests/" + id + "/accept");
-              if (action === "clan-join-reject") return runSocialAction("/clans/join-requests/" + id + "/reject");
+              if (action === "clan-invite") return runSocialAction("/clans/" + (button.closest(".social-panel")?.dataset.clanId || "") + "/invite", {user_id:Number(value)});
+              if (action === "clan-join") return showApiError(new Error("Вступление в клан пока не подключено"));
+              if (action === "clan-join-accept") return showApiError(new Error("Заявки на вступление пока не подключены"));
+              if (action === "clan-join-reject") return showApiError(new Error("Заявки на вступление пока не подключены"));
               if (action === "clan-leave") return runSocialAction("/clans/leave");
-              if (action === "clan-kick") return runSocialAction("/clans/kick", {target_user_id:id});
+              if (action === "clan-kick") return runSocialAction("/clans/" + (button.closest(".social-panel")?.dataset.clanId || "") + "/kick", {user_id:id});
               if (action === "clan-search") {
                 const q = value || "";
                 const found = await socialCall("/clans?q=" + encodeURIComponent(q), "GET");
