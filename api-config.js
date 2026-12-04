@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://surveys-okay-dsl-remainder.trycloudflare.com";
+window.FACEIT_API_BASE = "https://tile-hint-mean-born.trycloudflare.com";
