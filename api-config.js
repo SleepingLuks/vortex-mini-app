@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://presentation-skills-employees-connection.trycloudflare.com";
+window.FACEIT_API_BASE = "https://rouge-recruiting-settled-visual.trycloudflare.com";
