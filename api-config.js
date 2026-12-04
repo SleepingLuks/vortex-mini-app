@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://full-api-chelsea-islamic.trycloudflare.com";
+window.FACEIT_API_BASE = "https://isolated-parish-duke-father.trycloudflare.com";
