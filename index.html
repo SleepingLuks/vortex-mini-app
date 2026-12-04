@@ -14,7 +14,7 @@
     :root{color-scheme:dark;--bg:#16142a;--panel:rgba(31,28,52,.66);--line:rgba(125,105,195,.28);--muted:#8f8bad;--white:#f1eff9;--violet:#7a4fc0;--lc:#8f86b8;--lcr:143,134,184;--a:0deg;--f:0deg}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     html{background:var(--bg)}
-    body{position:fixed;inset:0;width:100%;height:var(--tg-viewport-height,100vh);min-height:0;margin:0;overflow:hidden;background:radial-gradient(ellipse 90% 55% at 50% 0,#221d40 0,transparent 70%),radial-gradient(ellipse 80% 50% at 50% 100%,#1d1838 0,transparent 70%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    body{position:fixed;inset:0;width:100%;height:var(--tg-stable-height,100vh);min-height:0;margin:0;overflow:hidden;background:radial-gradient(ellipse 90% 55% at 50% 0,#221d40 0,transparent 70%),radial-gradient(ellipse 80% 50% at 50% 100%,#1d1838 0,transparent 70%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
     /* crystal facets */
     .bg{position:fixed;z-index:0;pointer-events:none}
     .bg svg{display:block;width:100%;height:auto}
@@ -283,28 +283,15 @@
       if (tg) {
         tg.ready();
         tg.expand();
-        const syncViewport = () => {
-          const height = Number(tg.viewportHeight) ||
-                         Number(tg.viewportStableHeight) ||
-                         Number(window.innerHeight);
-          if (Number.isFinite(height) && height > 0) {
-            document.documentElement.style.setProperty("--tg-viewport-height", height + "px");
-            document.body.style.height = height + "px";
+        const syncStableViewport = () => {
+          const stableHeight = Number(tg.viewportStableHeight);
+          if (Number.isFinite(stableHeight) && stableHeight > 0) {
+            document.documentElement.style.setProperty("--tg-stable-height", stableHeight + "px");
+            document.body.style.height = stableHeight + "px";
           }
         };
-        const refreshViewport = () => {
-          try { tg.expand(); } catch (_) {}
-          syncViewport();
-          requestAnimationFrame(syncViewport);
-        };
-
-        syncViewport();
-        requestAnimationFrame(syncViewport);
-        try { tg.onEvent("viewportChanged", syncViewport); } catch (_) {}
-        window.addEventListener("pageshow", refreshViewport);
-        document.addEventListener("visibilitychange", () => {
-          if (!document.hidden) refreshViewport();
-        });
+        syncStableViewport();
+        try { tg.onEvent("viewportChanged", syncStableViewport); } catch (_) {}
         try { tg.setHeaderColor("#15131f"); tg.setBackgroundColor("#15131f"); } catch (_) {}
         const previewUser = tg.initDataUnsafe?.user;
         if (previewUser) {
