@@ -701,6 +701,7 @@
           const data = await api("/api/v1/me");
           const player = data.player || {};
           const rating = data.primary_rating || {};
+          renderProfileRatings(data.ratings);
           const stats = data.stats || {};
           const rank = rating.rank || {};
 
@@ -713,7 +714,7 @@
             matches: stats.games ?? 0,
             win_rate: stats.win_rate ?? 0,
             level: rank.level,
-            avatar: player.avatar_url ? apiBase + player.avatar_url : data.telegram?.photo_url
+            avatar: player.avatar_url ? (player.avatar_url.startsWith("http") ? player.avatar_url : apiBase + player.avatar_url) : data.telegram?.photo_url
           };
 
           $("player-name").textContent = p.nickname;
@@ -748,23 +749,63 @@
       let managerMatchesPages = 0;
       let managerProfileLoaded = false;
 
-      function renderManagerRatings(ratings) {
-        const target = $("manage-ratings");
+      function renderProfileRatings(ratings) {
+        const target = $("profile-ratings-list");
+        if (!target) return;
         target.replaceChildren();
         const byMode = new Map((ratings || []).map(item => [item.mode, item]));
         Object.entries(PROFILE_MODE_LABELS).forEach(([mode, label]) => {
           const rating = byMode.get(mode) || {};
-          const card = document.createElement("div");
-          card.className = "manage-rating";
-          const title = document.createElement("strong");
-          title.textContent = label;
-          const elo = document.createElement("b");
+          const row = document.createElement("div");
+          row.className = "profile-rating-row";
+          const name = document.createElement("div");
+          name.className = "profile-rating-name";
+          name.textContent = label;
+          const meta = document.createElement("span");
+          meta.className = "profile-rating-meta";
+          meta.textContent = (rating.rank && rating.rank.name ? rating.rank.name + " · " : "") +
+            (rating.wins || 0) + "W / " + (rating.losses || 0) + "L" +
+            (rating.calibrating ? " · КАЛИБРОВКА" : "");
+          name.append(meta);
+          const elo = document.createElement("div");
+          elo.className = "profile-rating-elo";
           elo.textContent = (Number(rating.elo ?? 1000)).toLocaleString("ru-RU") + " ELO";
-          const detail = document.createElement("small");
-          detail.textContent = (rating.rank && rating.rank.name ? rating.rank.name + " · " : "") + (rating.wins || 0) + " побед · " + (rating.losses || 0) + " поражений · " + (rating.games || 0) + " матчей" + (rating.calibrating ? " · калибровка" : "");
-          card.append(title, elo, detail);
-          target.append(card);
+          row.append(name, elo);
+          target.append(row);
         });
+      }
+
+      let managerProfileLoaded = false;
+      let managerOriginal = { nickname: "", bs_id: "" };
+
+      function setManagerFieldMode(field, editing) {
+        const isNick = field === "nickname";
+        const input = $(isNick ? "manage-nickname" : "manage-bs-id");
+        const actions = $(isNick ? "manage-nickname-actions" : "manage-bs-id-actions");
+        input.disabled = !editing;
+        actions.replaceChildren();
+        const addButton = (label, kind, handler) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "manage-button" + (kind === "secondary" ? " secondary" : "");
+          button.textContent = label;
+          button.addEventListener("click", handler);
+          actions.append(button);
+        };
+        if (!editing) {
+          addButton("ИЗМЕНИТЬ", "secondary", () => {
+            input.disabled = false;
+            input.focus();
+            input.select();
+            setManagerFieldMode(field, true);
+          });
+        } else {
+          addButton("СОХРАНИТЬ", "primary", () => saveManagerField(field));
+          addButton("ОТМЕНИТЬ", "secondary", () => {
+            input.value = managerOriginal[field];
+            setManagerFieldMode(field, false);
+          });
+        }
       }
 
       async function loadProfileManager() {
@@ -772,18 +813,22 @@
         try {
           const data = await api("/api/v1/me");
           const player = data.player || {};
-          $("manage-nickname").value = player.bs_nickname || "";
-          $("manage-bs-id").value = player.bs_id || "";
-          renderManagerRatings(data.ratings);
+          managerOriginal = {
+            nickname: player.bs_nickname || "",
+            bs_id: player.bs_id || ""
+          };
+          $("manage-nickname").value = managerOriginal.nickname;
+          $("manage-bs-id").value = managerOriginal.bs_id;
+          setManagerFieldMode("nickname", false);
+          setManagerFieldMode("bs-id", false);
           $("manage-profile-note").textContent = player.is_banned
             ? "Аккаунт заблокирован: редактирование профиля недоступно."
-            : "Изменения сохраняются в аккаунте BS VORTEX.";
-          $("manage-save-nickname").disabled = Boolean(player.is_banned);
-          $("manage-save-bs-id").disabled = Boolean(player.is_banned);
+            : "Нажми «Изменить», чтобы отредактировать данные.";
+          $("manage-edit-nickname").disabled = Boolean(player.is_banned);
+          $("manage-edit-bs-id").disabled = Boolean(player.is_banned);
           $("manage-upload-avatar").disabled = Boolean(player.is_banned);
           $("manage-delete-avatar").disabled = Boolean(player.is_banned);
           managerProfileLoaded = true;
-          await loadManagerMatches(0);
         } catch (error) {
           $("manage-profile-note").textContent = error.message || "Не удалось загрузить профиль.";
           showApiError(error);
@@ -793,47 +838,65 @@
       async function saveManagerField(field) {
         const isNick = field === "nickname";
         const input = $(isNick ? "manage-nickname" : "manage-bs-id");
-        const button = $(isNick ? "manage-save-nickname" : "manage-save-bs-id");
+        const actions = $(isNick ? "manage-nickname-actions" : "manage-bs-id-actions");
         const note = $("manage-profile-note");
         const value = input.value.trim();
-        button.disabled = true;
-        button.textContent = "СОХРАНЕНИЕ…";
+        const buttons = actions.querySelectorAll("button");
+        buttons.forEach(button => button.disabled = true);
+        note.textContent = "Сохраняю изменения…";
         try {
           await api(isNick ? "/api/v1/me/nickname" : "/api/v1/me/bs-id", {
             method: "PATCH",
             body: isNick ? { nickname: value } : { bs_id: value }
           });
+          managerOriginal[field] = value;
+          setManagerFieldMode(field, false);
           note.textContent = isNick ? "Игровой ник обновлён." : "BS ID обновлён.";
           await loadProfile();
         } catch (error) {
           note.textContent = error.message || "Не удалось сохранить изменения.";
-        } finally {
-          button.disabled = false;
-          button.textContent = isNick ? "СОХРАНИТЬ НИК" : "СОХРАНИТЬ ID";
+          buttons.forEach(button => button.disabled = false);
         }
       }
+
+      $("manage-avatar-file").addEventListener("change", () => {
+        const file = $("manage-avatar-file").files && $("manage-avatar-file").files[0];
+        const selected = $("manage-avatar-selected");
+        const upload = $("manage-upload-avatar");
+        selected.hidden = !file;
+        selected.textContent = file ? "Выбран файл: " + file.name : "";
+        upload.disabled = !file;
+        $("manage-avatar-note").textContent = "";
+      });
 
       async function uploadManagerAvatar() {
         const input = $("manage-avatar-file");
         const file = input.files && input.files[0];
         const note = $("manage-avatar-note");
         if (!file) { note.textContent = "Сначала выбери изображение."; return; }
+        if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+          note.textContent = "Поддерживаются PNG, JPG и WEBP.";
+          return;
+        }
         if (file.size > 5 * 1024 * 1024) { note.textContent = "Файл больше 5 МБ."; return; }
         const button = $("manage-upload-avatar");
         button.disabled = true;
         button.textContent = "ЗАГРУЗКА…";
         try {
           const formData = new FormData();
-          formData.append("file", file);
-          await api("/api/v1/me/avatar", { method: "POST", formData: formData });
+          formData.append("file", file, file.name);
+          const result = await api("/api/v1/me/avatar", { method: "POST", formData: formData });
           input.value = "";
+          $("manage-avatar-selected").hidden = true;
+          $("manage-avatar-selected").textContent = "";
           note.textContent = "Аватар обновлён.";
+          if (result.avatar_url) setAvatar(result.avatar_url.startsWith("http") ? result.avatar_url : apiBase + result.avatar_url, $("player-name").textContent);
           await loadProfile();
         } catch (error) {
           note.textContent = error.message || "Не удалось загрузить аватар.";
         } finally {
-          button.disabled = false;
-          button.textContent = "ЗАГРУЗИТЬ АВАТАР";
+          button.disabled = true;
+          button.textContent = "СОХРАНИТЬ АВАТАР";
         }
       }
 
@@ -852,61 +915,17 @@
         }
       }
 
-      async function loadManagerMatches(page = managerMatchesPage) {
-        const target = $("manage-match-history");
-        target.textContent = "Загрузка истории…";
-        try {
-          const data = await api("/api/v1/me/matches?page=" + page);
-          managerMatchesPage = data.page || 0;
-          managerMatchesPages = data.pages || 0;
-          target.replaceChildren();
-          if (!data.history || !data.history.length) {
-            showEmpty(target, "Матчей пока нет", "Матчи появятся здесь.");
-          } else {
-            data.history.forEach(match => {
-              const item = document.createElement("div");
-              item.className = "manage-match";
-              const title = document.createElement("strong");
-              const mode = PROFILE_MODE_LABELS[match.mode] || match.mode || "Матч";
-              const result = match.status === "finished"
-                ? (match.result === "win" ? " · ПОБЕДА" : match.result === "loss" ? " · ПОРАЖЕНИЕ" : " · ЗАВЕРШЁН")
-                : match.status === "pending" ? " · ОЖИДАЕТ РЕЗУЛЬТАТА" : " · " + (match.status || "СТАТУС НЕИЗВЕСТЕН").toUpperCase();
-              title.textContent = "Матч #" + match.id + " · " + mode + result;
-              const detail = document.createElement("small");
-              const opponent = (match.opponents || []).join(", ") || "—";
-              const stats = match.kills !== null || match.deaths !== null
-                ? " · K/D: " + (match.kills || 0) + "/" + (match.deaths || 0)
-                : "";
-              const award = match.award !== null && match.award !== undefined ? " · ELO: " + match.award : "";
-              detail.textContent = "Соперники: " + opponent + " · Счёт: " + (match.score || "—") + stats + award + " · " + (match.date || "");
-              item.append(title, detail);
-              target.append(item);
-            });
-          }
-          $("manage-matches-page").textContent = "Страница " + (managerMatchesPage + 1) + " из " + Math.max(1, managerMatchesPages);
-          $("manage-matches-prev").disabled = managerMatchesPage <= 0;
-          $("manage-matches-next").disabled = managerMatchesPage + 1 >= managerMatchesPages;
-        } catch (error) {
-          target.textContent = error.message || "Не удалось загрузить историю матчей.";
-        }
-      }
-
       $("profile-manage-open").addEventListener("click", async () => {
         $("profile-manage-open").hidden = true;
         $("profile-manage-panel").hidden = false;
         if (!managerProfileLoaded) await loadProfileManager();
-        else await loadManagerMatches(managerMatchesPage);
       });
       $("profile-manage-back").addEventListener("click", () => {
         $("profile-manage-panel").hidden = true;
         $("profile-manage-open").hidden = false;
       });
-      $("manage-save-nickname").addEventListener("click", () => saveManagerField("nickname"));
-      $("manage-save-bs-id").addEventListener("click", () => saveManagerField("bs-id"));
       $("manage-upload-avatar").addEventListener("click", uploadManagerAvatar);
       $("manage-delete-avatar").addEventListener("click", deleteManagerAvatar);
-      $("manage-matches-prev").addEventListener("click", () => loadManagerMatches(Math.max(0, managerMatchesPage - 1)));
-      $("manage-matches-next").addEventListener("click", () => loadManagerMatches(managerMatchesPage + 1));
 
       let matchesLoaded = false;
       let matchesLoading = false;
