@@ -772,6 +772,7 @@
       }
 
       let managerProfileLoaded = false;
+      let managerProfileBanned = false;
       let managerOriginal = { nickname: "", bs_id: "" };
 
       function setManagerFieldMode(field, editing) {
@@ -818,11 +819,12 @@
           $("manage-bs-id").value = managerOriginal.bs_id;
           setManagerFieldMode("nickname", false);
           setManagerFieldMode("bs-id", false);
+          managerProfileBanned = Boolean(player.is_banned);
           $("manage-profile-note").textContent = player.is_banned
             ? "Аккаунт заблокирован: редактирование профиля недоступно."
             : "Нажми «Изменить», чтобы отредактировать данные.";
-          $("manage-edit-nickname").disabled = Boolean(player.is_banned);
-          $("manage-edit-bs-id").disabled = Boolean(player.is_banned);
+          $("manage-edit-nickname").disabled = managerProfileBanned;
+          $("manage-edit-bs-id").disabled = managerProfileBanned;
           $("manage-upload-avatar").disabled = Boolean(player.is_banned);
           $("manage-delete-avatar").disabled = Boolean(player.is_banned);
           managerProfileLoaded = true;
@@ -862,7 +864,7 @@
         const upload = $("manage-upload-avatar");
         selected.hidden = !file;
         selected.textContent = file ? "Выбран файл: " + file.name : "";
-        upload.disabled = !file;
+        upload.disabled = !file || managerProfileBanned;
         $("manage-avatar-note").textContent = "";
       });
 
