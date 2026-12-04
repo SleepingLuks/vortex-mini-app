@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://gnome-sitemap-date-toll.trycloudflare.com";
+window.FACEIT_API_BASE = "https://brand-institutional-riding-commitment.trycloudflare.com";
