@@ -350,6 +350,13 @@
           </label>
           <div class="list" id="leaderboard-list" aria-live="polite"></div>
         </div>
+        <div id="players-search-panel" hidden>
+          <label class="leaderboard-search" aria-label="Поиск игрока">
+            <input id="players-search-input" type="search" minlength="2" maxlength="32" placeholder="Ник или Block Strike ID..." autocomplete="off" spellcheck="false">
+          </label>
+          <button id="players-search-button" class="manage-button" type="button">НАЙТИ ИГРОКОВ</button>
+          <div class="list" id="players-search-results" aria-live="polite"></div>
+        </div>
         <div id="players-placeholder" class="empty" hidden></div>
       </div>
     </section>
@@ -1070,18 +1077,62 @@
         $("players-page-meta").textContent = meta[1];
         $("players-page-eyebrow").textContent = "VORTEX · " + page.toUpperCase();
         $("leaderboard-controls").hidden = page !== "leaderboard";
-        $("players-placeholder").hidden = page === "leaderboard";
+        $("players-search-panel").hidden = page !== "search";
+        $("players-placeholder").hidden = page === "leaderboard" || page === "search";
         if (page === "leaderboard") loadRating();
-        else {
+        else if (page === "search") {
+          $("players-search-input").value = "";
+          $("players-search-results").replaceChildren();
+          $("players-search-input").focus();
+        } else {
           const messages = {
-            friends: "Раздел друзей готовится к подключению: список, поиск игроков, входящие и исходящие заявки.",
-            clans: "Раздел кланов: создание, поиск, участники, приглашения и таблица лучших кланов.",
-            teams: "Раздел команд: создание пати, приглашения, состав и управление лидером.",
-            search: "Поиск игроков по игровому нику и Block Strike ID появится здесь."
+            friends: "Раздел друзей будет подключён следующим этапом: заявки, подтверждение, удаление из друзей и список онлайн.",
+            clans: "Кланы: создание, поиск, вступление, приглашения, роли и таблица кланов.",
+            teams: "Команды: создание пати, приглашения, состав и управление лидером."
           };
           $("players-placeholder").textContent = messages[page];
         }
       }
+      async function searchPlayers() {
+        const input = $("players-search-input");
+        const query = input.value.trim();
+        const list = $("players-search-results");
+        if (query.length < 2) {
+          showEmpty(list, "Нужно минимум 2 символа", "Введи игровой ник или Block Strike ID.");
+          return;
+        }
+        $("players-search-button").disabled = true;
+        $("players-search-button").textContent = "ПОИСК…";
+        list.innerHTML = '<div class="empty"><strong>Ищем игроков…</strong></div>';
+        try {
+          const data = await api("/api/v1/players/search?q=" + encodeURIComponent(query));
+          list.replaceChildren();
+          (data.players || []).forEach(player => {
+            const card = document.createElement("div");
+            card.className = "rowcard";
+            const details = document.createElement("div");
+            const name = document.createElement("strong");
+            name.textContent = player.nickname || "Игрок";
+            const meta = document.createElement("small");
+            meta.textContent = player.bs_id ? "BS ID: " + player.bs_id : "Игрок VORTEX";
+            details.append(name, meta);
+            card.append(details);
+            list.append(card);
+          });
+          if (!list.children.length) showEmpty(list, "Игроки не найдены", "Проверь написание ника или ID.");
+        } catch (error) {
+          showApiError(error);
+          showEmpty(list, "Не удалось выполнить поиск", error.message || "Попробуй ещё раз.");
+        } finally {
+          $("players-search-button").disabled = false;
+          $("players-search-button").textContent = "НАЙТИ ИГРОКОВ";
+        }
+      }
+      $("players-search-button").addEventListener("click", searchPlayers);
+      $("players-search-input").addEventListener("keydown", event => {
+        if (event.key === "Enter") searchPlayers();
+      });
+
       document.querySelectorAll("[data-players-page]").forEach(button => {
         button.addEventListener("click", () => openPlayersPage(button.dataset.playersPage));
       });
