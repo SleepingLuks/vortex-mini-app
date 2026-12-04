@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://actions-this-blast-blogs.trycloudflare.com";
+window.FACEIT_API_BASE = "https://techrepublic-designs-flat-officially.trycloudflare.com";
