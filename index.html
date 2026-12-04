@@ -1226,6 +1226,9 @@
         try {
           if (page === "friends") {
             const data = await socialCall("/friends", "GET");
+            data.friends = Array.isArray(data.friends) ? data.friends : [];
+            data.incoming = Array.isArray(data.incoming) ? data.incoming : [];
+            data.outgoing = Array.isArray(data.outgoing) ? data.outgoing : [];
             target.replaceChildren();
             const search = socialPanel("ДОБАВИТЬ ДРУГА");
             const form = document.createElement("div");
@@ -1249,15 +1252,15 @@
             data.outgoing.forEach(p => outgoing.append(socialRow(p.nickname, "Ожидает ответа", [socialButton("ОТМЕНИТЬ", "friend-cancel", p.id, "secondary")])));
             target.append(outgoing);
           } else if (page === "teams") {
-            const data = await socialCall("/party", "GET");
+            const data = await socialCall("/party/me", "GET");
             target.replaceChildren();
             const partyPanel = socialPanel("МОЯ КОМАНДА");
             if (!data.party) {
               socialMessage(partyPanel, "Ты пока не состоишь в пати. Создай команду до 5 игроков.");
               partyPanel.append(socialButton("СОЗДАТЬ КОМАНДУ", "party-create"));
             } else {
-              socialMessage(partyPanel, "Пати #" + data.party.id + " · " + data.party.members.length + "/" + data.party.max_size + " игроков");
-              data.party.members.forEach(m => {
+              socialMessage(partyPanel, "Пати #" + data.party.id + " · " + (data.members || []).length + "/" + data.party.max_size + " игроков");
+              (data.members || []).forEach(m => {
                 const actions = [];
                 if (m.user_id !== data.party.leader_id && data.party.leader_id === Number(tg?.initDataUnsafe?.user?.id)) {
                   actions.push(socialButton("ЛИДЕР", "party-transfer", m.user_id, "secondary"));
@@ -1272,8 +1275,8 @@
               if (data.party.leader_id === Number(tg?.initDataUnsafe?.user?.id)) partyPanel.append(socialButton("РАСПУСТИТЬ", "party-disband", undefined, "danger"));
             }
             target.append(partyPanel);
-            const incoming = socialPanel("ПРИГЛАШЕНИЯ · " + data.incoming.length);
-            if (!data.incoming.length) socialMessage(incoming, "Нет новых приглашений.");
+            const incoming = socialPanel("ПРИГЛАШЕНИЯ · " + (data.invites || []).length);
+            if (!(data.invites || []).length) socialMessage(incoming, "Нет новых приглашений.");
             data.incoming.forEach(i => incoming.append(socialRow(i.nickname, "Команда #" + i.party_id + " · " + i.members + "/" + i.max_size, [socialButton("ПРИНЯТЬ", "party-accept", i.id)])));
             target.append(incoming);
           } else if (page === "clans") {
@@ -1423,7 +1426,7 @@
       $("players-search-results").addEventListener("click", event => {
         const button = event.target.closest("button[data-social-action='friend-send-search']");
         if (!button) return;
-        runSocialAction("/friends/requests", {target_user_id:Number(button.dataset.socialId)});
+        runSocialAction("/friends/requests", {user_id:Number(button.dataset.socialId)});
       });
       $("players-search-input").addEventListener("input", () => {
         clearTimeout(playersSearchTimer);
