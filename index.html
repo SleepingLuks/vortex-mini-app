@@ -151,6 +151,21 @@
     .manage-rating b{display:block;margin-top:5px;font-size:17px;color:#fff}
     .manage-rating small{display:block;margin-top:3px;color:var(--muted);font-size:9px;line-height:1.5}
     .manage-field{display:grid;gap:6px;margin:10px 0}
+    .profile-ratings-list{display:grid;gap:5px;margin:7px 0 18px;padding:8px 12px;border:1px solid var(--line);border-radius:13px;background:rgba(19,16,34,.58)}
+    .profile-rating-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+    .profile-rating-row:last-child{border-bottom:0}
+    .profile-rating-name{min-width:0;color:#d8d0eb;font-size:10px;font-weight:750;letter-spacing:.035em}
+    .profile-rating-meta{display:block;margin-top:2px;color:var(--muted);font-size:9px;font-weight:500;letter-spacing:0}
+    .profile-rating-elo{color:#e5d3ff;font-size:13px;font-weight:850;white-space:nowrap}
+    .manage-field input:disabled{opacity:.58;cursor:not-allowed}
+    .avatar-file-input{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+    .avatar-file-picker{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid rgba(174,135,245,.32);border-radius:13px;background:linear-gradient(115deg,rgba(117,79,184,.2),rgba(42,32,68,.52));cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+    .avatar-file-picker:active{transform:scale(.985);background:rgba(112,78,170,.32)}
+    .avatar-file-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:11px;background:rgba(171,131,244,.2);color:#e2ceff;font-size:24px;font-weight:500}
+    .avatar-file-picker strong{display:block;color:#f0e9ff;font-size:12px}
+    .avatar-file-picker small{display:block;margin-top:4px;color:var(--muted);font-size:9px}
+    .avatar-file-chevron{margin-left:auto;color:#cbb4f5;font-size:23px}
+    .avatar-file-selected{margin-top:8px;color:#d8c7fa;font-size:10px;overflow-wrap:anywhere}
     .manage-field label{font-size:10px;color:var(--muted);font-weight:700}
     .manage-field input{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:10px;background:rgba(8,7,16,.7);color:var(--white);font:inherit;font-size:13px;outline:none}
     .manage-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -249,6 +264,8 @@
       <div class="empty" id="active-duel"><strong>Загрузка…</strong>Проверяем активный матч.</div>
       <div class="section-title"><h2>ПОСЛЕДНИЕ МАТЧИ</h2><span>HISTORY</span></div>
       <div class="list" id="recent-matches"><div class="empty"><strong>Загрузка истории…</strong></div></div>
+      <div class="section-title profile-ratings-title"><h2>МОИ РЕЙТИНГИ</h2><span>5 MODES</span></div>
+      <div id="profile-ratings-list" class="profile-ratings-list"><div class="empty">Загрузка рейтингов…</div></div>
 
       <section class="admin-panel" id="admin-panel" hidden>
         <div class="admin-head">
@@ -302,25 +319,31 @@
       </button>
       <div id="profile-manage-panel" class="profile-manage-panel" hidden>
         <div class="manage-actions"><button id="profile-manage-back" class="manage-button secondary" type="button">← Назад</button></div>
-        <div class="manage-card"><h3>РЕЙТИНГИ ПО РЕЖИМАМ</h3><div id="manage-ratings" class="manage-grid"><div class="empty">Загрузка рейтингов…</div></div></div>
         <div class="manage-card">
           <h3>ИГРОВОЙ ПРОФИЛЬ</h3>
-          <div class="manage-field"><label for="manage-nickname">НИК BLOCK STRIKE</label><input id="manage-nickname" type="text" maxlength="12" autocomplete="off" placeholder="Игровой ник"></div>
-          <div class="manage-actions"><button id="manage-save-nickname" class="manage-button" type="button">СОХРАНИТЬ НИК</button></div>
-          <div class="manage-field"><label for="manage-bs-id">BLOCK STRIKE ID</label><input id="manage-bs-id" type="text" inputmode="numeric" maxlength="32" autocomplete="off" placeholder="Игровой ID"></div>
-          <div class="manage-actions"><button id="manage-save-bs-id" class="manage-button" type="button">СОХРАНИТЬ ID</button></div>
+          <div class="manage-field">
+            <label for="manage-nickname">НИК BLOCK STRIKE</label>
+            <input id="manage-nickname" type="text" maxlength="12" autocomplete="off" placeholder="Игровой ник" disabled>
+            <div class="manage-actions" id="manage-nickname-actions"><button id="manage-edit-nickname" class="manage-button secondary" type="button">ИЗМЕНИТЬ</button></div>
+          </div>
+          <div class="manage-field">
+            <label for="manage-bs-id">BLOCK STRIKE ID</label>
+            <input id="manage-bs-id" type="text" inputmode="numeric" maxlength="32" autocomplete="off" placeholder="Игровой ID" disabled>
+            <div class="manage-actions" id="manage-bs-id-actions"><button id="manage-edit-bs-id" class="manage-button secondary" type="button">ИЗМЕНИТЬ</button></div>
+          </div>
           <div id="manage-profile-note" class="manage-note" role="status"></div>
         </div>
         <div class="manage-card">
           <h3>АВАТАР</h3>
-          <div class="manage-field"><label for="manage-avatar-file">ЗАГРУЗИТЬ ИЛИ ЗАМЕНИТЬ · ДО 5 МБ</label><input id="manage-avatar-file" type="file" accept="image/*"></div>
-          <div class="manage-actions"><button id="manage-upload-avatar" class="manage-button" type="button">ЗАГРУЗИТЬ АВАТАР</button><button id="manage-delete-avatar" class="manage-button danger" type="button">УДАЛИТЬ АВАТАР</button></div>
+          <input id="manage-avatar-file" class="avatar-file-input" type="file" accept="image/png,image/jpeg,image/webp">
+          <label id="manage-avatar-pick" class="avatar-file-picker" for="manage-avatar-file">
+            <span class="avatar-file-icon" aria-hidden="true">↥</span>
+            <span><strong>Выбрать файл</strong><small>PNG, JPG или WEBP · до 5 МБ</small></span>
+            <span class="avatar-file-chevron" aria-hidden="true">›</span>
+          </label>
+          <div id="manage-avatar-selected" class="avatar-file-selected" hidden></div>
+          <div class="manage-actions"><button id="manage-upload-avatar" class="manage-button" type="button" disabled>СОХРАНИТЬ АВАТАР</button><button id="manage-delete-avatar" class="manage-button danger" type="button">УДАЛИТЬ АВАТАР</button></div>
           <div id="manage-avatar-note" class="manage-note" role="status"></div>
-        </div>
-        <div class="manage-card">
-          <h3>ИСТОРИЯ МАТЧЕЙ</h3>
-          <div id="manage-match-history"><div class="empty">Загрузка истории…</div></div>
-          <div class="manage-pagination"><button id="manage-matches-prev" class="manage-button secondary" type="button">← Назад</button><span id="manage-matches-page">Страница 1</span><button id="manage-matches-next" class="manage-button secondary" type="button">Вперёд →</button></div>
         </div>
       </div>
       <section class="admin-panel" id="admin-panel" hidden>
