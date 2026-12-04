@@ -132,6 +132,7 @@
     .navitem i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;line-height:22px;margin-bottom:4px;transform:translateY(0) scale(1);transition:transform .24s cubic-bezier(.2,.85,.25,1),text-shadow .2s ease}
     .navitem .swords-icon svg{display:block;width:20px;height:20px;overflow:visible}
     .navitem[data-tab="rating"] i{background:linear-gradient(135deg,#d9b7ff 0%,#a98be8 55%,#8d79d8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 4px rgba(169,139,232,.38))}
+    .navitem[data-tab="settings"] i svg{filter:drop-shadow(0 0 4px rgba(169,139,232,.38))}
     .navitem.active{border-color:transparent;background:transparent;color:#fff;transform:none;text-shadow:0 0 12px rgba(210,180,255,.45);filter:brightness(1.12)}
     .navitem.active i{transform:translateY(-2px) scale(1.12);text-shadow:0 0 12px rgba(194,153,255,.8)}
     .navitem:active i{transform:translateY(2px) scale(.94)}
@@ -260,10 +261,6 @@
           <svg viewBox="0 0 32 32" fill="none" stroke="url(#ig)" stroke-width="3.2" stroke-linecap="round"><circle cx="9" cy="9" r="4"/><circle cx="23" cy="23" r="4"/><path d="M26 6L6 26"/></svg>
           <small>Процент побед</small></div><b id="winrate">—</b></div>
       </div>
-      <div class="section-title"><h2>АКТИВНАЯ ДУЭЛЬ</h2><span>LIVE</span></div>
-      <div class="empty" id="active-duel"><strong>Загрузка…</strong>Проверяем активный матч.</div>
-      <div class="section-title"><h2>ПОСЛЕДНИЕ МАТЧИ</h2><span>HISTORY</span></div>
-      <div class="list" id="recent-matches"><div class="empty"><strong>Загрузка истории…</strong></div></div>
       <div class="section-title profile-ratings-title"><h2>МОИ РЕЙТИНГИ</h2><span>5 MODES</span></div>
       <div id="profile-ratings-list" class="profile-ratings-list"><div class="empty">Загрузка рейтингов…</div></div>
 
@@ -376,7 +373,7 @@
       <button class="navitem active" type="button" data-tab="profile"><i class="profile-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><defs><linearGradient id="profile-person-gradient" x1="4" y1="3" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#d9b7ff"/><stop offset=".55" stop-color="currentColor"/><stop offset="1" stop-color="#8d79d8"/></linearGradient></defs><circle cx="12" cy="7.4" r="3.35" fill="url(#profile-person-gradient)" fill-opacity=".2" stroke="url(#profile-person-gradient)" stroke-width="1.65"/><path d="M4.15 20.4c.48-4.12 3.45-6.65 7.85-6.65s7.37 2.53 7.85 6.65H4.15Z" fill="url(#profile-person-gradient)" fill-opacity=".17" stroke="url(#profile-person-gradient)" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.25 15.15c1.05.75 2.28 1.12 3.75 1.12s2.7-.37 3.75-1.12" stroke="url(#profile-person-gradient)" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/></svg></i>Профиль</button>
       <button class="navitem" type="button" data-tab="matches"><i class="matches-clock-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><defs><linearGradient id="matches-clock-gradient" x1="4" y1="3" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#d9b7ff"/><stop offset=".55" stop-color="currentColor"/><stop offset="1" stop-color="#8d79d8"/></linearGradient></defs><circle cx="12" cy="12" r="8.65" fill="url(#matches-clock-gradient)" fill-opacity=".13" stroke="url(#matches-clock-gradient)" stroke-width="1.65"/><path d="M12 6.8v5.45l3.55 2.15" stroke="url(#matches-clock-gradient)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.1 2.9 6.6 4.4M15.9 2.9l1.5 1.5" stroke="url(#matches-clock-gradient)" stroke-width="1.45" stroke-linecap="round" opacity=".8"/></svg></i>Матчи</button>
       <button class="navitem" type="button" data-tab="rating"><i>♛</i>Рейтинг</button>
-      <button class="navitem" type="button" data-tab="settings"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.7 7.7 0 0 1-1.6.9l-.2 1.5h-3l-.3-1.5a7.7 7.7 0 0 1-1.6-.9l-1.4.5L8 14.4l1.1-.9a7.3 7.3 0 0 1 0-1.9L8 10.7l1.5-2.6 1.4.5a7.7 7.7 0 0 1 1.6-.9l.3-1.5h3l.2 1.5a7.7 7.7 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7.3 7.3 0 0 1 0 1.9Z" transform="translate(-1.3 -.4) scale(.96)"/></svg></i>Настройки</button>
+      <button class="navitem" type="button" data-tab="settings"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="url(#settings-gear-gradient)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="settings-gear-gradient" x1="4" y1="3" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#d9b7ff"/><stop offset=".55" stop-color="currentColor"/><stop offset="1" stop-color="#8d79d8"/></linearGradient></defs><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.7 7.7 0 0 1-1.6.9l-.2 1.5h-3l-.3-1.5a7.7 7.7 0 0 1-1.6-.9l-1.4.5L8 14.4l1.1-.9a7.3 7.3 0 0 1 0-1.9L8 10.7l1.5-2.6 1.4.5a7.7 7.7 0 0 1 1.6-.9l.3-1.5h3l.2 1.5a7.7 7.7 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7.3 7.3 0 0 1 0 1.9Z" transform="translate(-1.3 -.4) scale(.96)"/></svg></i>Настройки</button>
     </nav>
     <div class="api-note" id="api-status">Подключение к FACEIT API…</div>
     <div class="foot">VORTEX <span>ESPORTS</span><small>UNOFFICIAL COMMUNITY PROJECT</small></div>
@@ -599,7 +596,7 @@
       const ringEl = $("ring");
       let arcToken = 0;
 
-      function setAvatar(url, name) {
+      function setAvatar(url, name, onError) {
         const box = $("avatar-inner");
         box.replaceChildren();
         const initial = (String(name || "V").trim()[0] || "V").toUpperCase();
@@ -608,7 +605,10 @@
         const img = new Image();
         img.alt = "";
         img.referrerPolicy = "no-referrer";
-        img.onerror = fallback;
+        img.onerror = () => {
+          fallback();
+          if (typeof onError === "function") onError();
+        };
         img.src = url;
         box.append(img);
       }
@@ -724,14 +724,6 @@
           $("winrate").textContent = p.win_rate + "%";
           applyVortexProfile(p);
 
-          const recent = (data.recent_matches || []).map(item => ({
-            match_id: item.id,
-            result: item.result,
-            opponent: "—",
-            score: item.score,
-            elo_change: null
-          }));
-          renderHistory($("recent-matches"), recent);
           status.textContent = "Данные синхронизированы с BS VORTEX.";
           setConnectionState(true);
         } catch (error) {
@@ -801,6 +793,8 @@
           addButton("СОХРАНИТЬ", "primary", () => saveManagerField(field));
           addButton("ОТМЕНИТЬ", "secondary", () => {
             input.value = managerOriginal[isNick ? "nickname" : "bs_id"];
+            input.setSelectionRange(input.value.length, input.value.length);
+            input.blur();
             setManagerFieldMode(field, false);
           });
         }
@@ -889,7 +883,12 @@
           $("manage-avatar-selected").hidden = true;
           $("manage-avatar-selected").textContent = "";
           note.textContent = "Аватар обновлён.";
-          if (result.avatar_url) setAvatar(result.avatar_url.startsWith("http") ? result.avatar_url : apiBase + result.avatar_url, $("player-name").textContent);
+          if (result.avatar_url) {
+            const avatarUrl = result.avatar_url.startsWith("http") ? result.avatar_url : apiBase + result.avatar_url;
+            setAvatar(avatarUrl, $("player-name").textContent, () => {
+              note.textContent = "Файл сохранён, но API не смог его отдать (404). Проверь папку avatars на сервере.";
+            });
+          }
           await loadProfile();
         } catch (error) {
           note.textContent = error.message || "Не удалось загрузить аватар.";
@@ -933,7 +932,6 @@
         matchesLoading = true;
         try {
           const data = await api("/api/v1/matches");
-          renderActive($("active-duel"), data.active, data.queue);
           renderActive($("matches-active"), data.active, data.queue);
           renderHistory($("matches-history"), data.history);
           matchesLoaded = true;
