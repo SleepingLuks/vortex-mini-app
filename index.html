@@ -891,7 +891,9 @@
           }
           await loadProfile();
         } catch (error) {
-          note.textContent = error.message || "Не удалось загрузить аватар.";
+          note.textContent = error.status === 404
+            ? "API ответил 404: маршрут загрузки аватара не найден. Перезапусти API с последним кодом из vortex-luks-unification."
+            : (error.message || "Не удалось загрузить аватар.");
         } finally {
           button.disabled = true;
           button.textContent = "СОХРАНИТЬ АВАТАР";
