@@ -232,6 +232,22 @@
       .foot{font-size:26px;margin-top:26px}
     }
 
+
+    /* Registration — first-run onboarding */
+    .registration-view{max-width:560px;margin:22px auto 28px;padding:22px;border:1px solid rgba(177,145,245,.28);border-radius:22px;background:linear-gradient(145deg,rgba(34,28,57,.94),rgba(17,15,30,.96));box-shadow:0 18px 55px rgba(0,0,0,.28)}
+    .registration-kicker{font-size:10px;font-weight:900;letter-spacing:.18em;color:#bca0f2;text-transform:uppercase}
+    .registration-view h1{margin:10px 0 8px;font-size:25px;line-height:1.12;color:#fff}
+    .registration-copy{margin:0 0 22px;color:#aaa4c2;font-size:12px;line-height:1.65}
+    .registration-form{display:grid;gap:14px}
+    .registration-field{display:grid;gap:7px;color:#d8d2ed;font-size:11px;font-weight:800;letter-spacing:.04em}
+    .registration-field input{width:100%;box-sizing:border-box;padding:14px 15px;border:1px solid rgba(177,145,245,.24);border-radius:12px;outline:none;background:rgba(10,9,20,.72);color:#fff;font:600 14px Inter,sans-serif}
+    .registration-field input:focus{border-color:#a98be8;box-shadow:0 0 0 3px rgba(169,139,232,.12)}
+    .registration-hint{font-size:10px;color:#827c9c;font-weight:500;letter-spacing:0}
+    .registration-submit{min-height:48px;margin-top:5px;border:1px solid rgba(193,158,255,.55);border-radius:13px;background:linear-gradient(135deg,#8056c9,#5836a4);color:#fff;font:900 12px Inter,sans-serif;letter-spacing:.1em;cursor:pointer}
+    .registration-submit:disabled{opacity:.55;cursor:wait}
+    .registration-error{min-height:18px;margin:0;color:#ff929c;font-size:11px;line-height:1.5}
+    .registration-secure{margin:15px 0 0;color:#77718f;font-size:10px;line-height:1.55;text-align:center}
+
   </style>
 </head>
 <body>
@@ -261,6 +277,25 @@
       <div class="lock-symbol">⌁</div>
       <h2>ТЕХНИЧЕСКИЕ РАБОТЫ</h2>
       <p>BS VORTEX временно недоступен.<br>Попробуйте зайти немного позже.</p>
+    </section>
+
+    <section id="registration-view" class="registration-view" hidden aria-labelledby="registration-title">
+      <div class="registration-kicker">VORTEX PLAYER IDENTITY</div>
+      <h1 id="registration-title">Создание профиля</h1>
+      <p class="registration-copy">Укажи игровой ник и ID из Block Strike. Telegram-аккаунт будет автоматически привязан к твоему профилю BS VORTEX.</p>
+      <form id="registration-form" class="registration-form" autocomplete="off">
+        <label class="registration-field" for="registration-nickname">ИГРОВОЙ НИК
+          <input id="registration-nickname" name="nickname" type="text" minlength="2" maxlength="12" required pattern="[A-Za-z0-9_:.\-]+( [A-Za-z0-9_:.\-]+)*" placeholder="Например, Luks0vix" autocapitalize="off" spellcheck="false">
+          <span class="registration-hint">2–12 символов · латиница, цифры, _ - : . и пробел</span>
+        </label>
+        <label class="registration-field" for="registration-bs-id">BLOCK STRIKE ID
+          <input id="registration-bs-id" name="bs_id" type="text" inputmode="numeric" minlength="3" maxlength="32" required pattern="[0-9]{3,32}" placeholder="Твой игровой ID">
+          <span class="registration-hint">От 3 до 32 цифр</span>
+        </label>
+        <p id="registration-error" class="registration-error" role="alert"></p>
+        <button id="registration-submit" class="registration-submit" type="submit">СОЗДАТЬ ПРОФИЛЬ</button>
+      </form>
+      <p class="registration-secure">Защищённая привязка через подтверждённый Telegram аккаунт.</p>
     </section>
 
     <section id="view-profile" class="view">
@@ -1304,6 +1339,50 @@
       });
 
 
+      function showRegistration(data = {}) {
+        $("registration-view").hidden = false;
+        $("site-lock").hidden = true;
+        $("registration-nickname").value = data.nickname || "";
+        $("registration-bs-id").value = data.bs_id || "";
+        $("registration-error").textContent = "";
+        document.querySelectorAll(".view, nav").forEach(element => { element.hidden = true; });
+        setConnectionState(false);
+        status.textContent = "Заверши регистрацию, чтобы открыть профиль VORTEX.";
+      }
+
+      $("registration-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const button = $("registration-submit");
+        const errorBox = $("registration-error");
+        const nickname = $("registration-nickname").value.trim();
+        const bs_id = $("registration-bs-id").value.trim();
+        errorBox.textContent = "";
+        button.disabled = true;
+        button.textContent = "СОХРАНЕНИЕ…";
+        try {
+          await api("/api/v1/registration/register", {
+            method: "POST",
+            body: { nickname, bs_id }
+          });
+          button.textContent = "ГОТОВО";
+          await bootstrap();
+        } catch (error) {
+          const messages = {
+            NICKNAME_TAKEN: "Этот игровой ник уже занят.",
+            BS_ID_TAKEN: "Этот BS ID уже привязан к другому аккаунту.",
+            NICKNAME_ALREADY_LINKED: "К твоему аккаунту уже привязан другой ник. Обратись к администрации.",
+            BS_ID_ALREADY_LINKED: "К твоему аккаунту уже привязан другой BS ID. Обратись к администрации.",
+            REGISTRATION_CONFLICT: "Не удалось сохранить данные: они конфликтуют с существующим профилем.",
+            ACCOUNT_BANNED: "Этот аккаунт ограничен в доступе.",
+            DATABASE_UNAVAILABLE: "База данных временно недоступна. Попробуй позже."
+          };
+          errorBox.textContent = messages[error.message] || error.message || "Не удалось завершить регистрацию.";
+        } finally {
+          button.disabled = false;
+          if (button.textContent !== "ГОТОВО") button.textContent = "СОЗДАТЬ ПРОФИЛЬ";
+        }
+      });
+
       async function bootstrap() {
         try {
           const access = await api("/api/v1/admin/status");
@@ -1321,6 +1400,13 @@
             return;
           }
 
+          const registration = await api("/api/v1/registration/status");
+          if (!registration.registered) {
+            showRegistration(registration);
+            return;
+          }
+
+          $("registration-view").hidden = true;
           $("site-lock").hidden = true;
           document.querySelectorAll(".view").forEach(element => {
             element.hidden = element.id !== "view-" + (navButtons[activeNavIndex]?.dataset.tab || "profile");
@@ -1333,9 +1419,15 @@
           document.querySelectorAll(".view, nav").forEach(element => {
             element.hidden = true;
           });
+          $("registration-view").hidden = true;
           $("site-lock").hidden = false;
-          $("site-lock").querySelector("h2").textContent = "НЕТ СОЕДИНЕНИЯ С API";
-          $("site-lock").querySelector("p").textContent = "Не удалось проверить доступ. Перезапустите Mini App позже.";
+          if (error.message === "ACCOUNT_BANNED") {
+            $("site-lock").querySelector("h2").textContent = "ДОСТУП ЗАБЛОКИРОВАН";
+            $("site-lock").querySelector("p").textContent = "Этот аккаунт ограничен в BS VORTEX. Обратись к администрации.";
+          } else {
+            $("site-lock").querySelector("h2").textContent = "НЕТ СОЕДИНЕНИЯ С API";
+            $("site-lock").querySelector("p").textContent = "Не удалось проверить доступ. Перезапусти Mini App позже.";
+          }
           showApiError(error);
         }
       }
