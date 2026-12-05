@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://controversial-cheats-compiler-defensive.trycloudflare.com";
+window.FACEIT_API_BASE = "https://bargain-sequence-airline-expert.trycloudflare.com";
