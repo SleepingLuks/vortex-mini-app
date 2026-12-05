@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://portfolio-provided-despite-stamps.trycloudflare.com";
+window.FACEIT_API_BASE = "https://exist-size-supplements-wesley.trycloudflare.com";
