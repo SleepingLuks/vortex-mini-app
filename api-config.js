@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://lexmark-stronger-michel-ordinance.trycloudflare.com";
+window.FACEIT_API_BASE = "https://dragon-objectives-citizens-soft.trycloudflare.com";
