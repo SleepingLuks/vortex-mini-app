@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://identified-celebrity-royalty-excellence.trycloudflare.com";
+window.FACEIT_API_BASE = "https://remove-resource-price-printers.trycloudflare.com";
