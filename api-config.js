@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://talks-authority-sticks-that.trycloudflare.com";
+window.FACEIT_API_BASE = "https://kijiji-louisville-registered-advise.trycloudflare.com";
