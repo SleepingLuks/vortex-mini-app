@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://resorts-instructor-now-radius.trycloudflare.com";
+window.FACEIT_API_BASE = "https://kent-cheaper-port-mail.trycloudflare.com";
