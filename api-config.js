@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://beast-clock-agricultural-recommends.trycloudflare.com";
+window.FACEIT_API_BASE = "https://prime-affiliates-yesterday-reload.trycloudflare.com";
