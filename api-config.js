@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://modified-directories-vampire-paul.trycloudflare.com";
+window.FACEIT_API_BASE = "https://belts-spatial-exploration-hey.trycloudflare.com";
