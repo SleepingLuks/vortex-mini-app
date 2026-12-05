@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://might-office-freight-plasma.trycloudflare.com";
+window.FACEIT_API_BASE = "https://geek-sub-participate-projectors.trycloudflare.com";
