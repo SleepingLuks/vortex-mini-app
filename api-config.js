@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://boom-organizing-tattoo-tag.trycloudflare.com";
+window.FACEIT_API_BASE = "https://evaluate-markers-impressed-nsw.trycloudflare.com";
