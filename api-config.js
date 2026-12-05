@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://look-onto-talked-proof.trycloudflare.com";
+window.FACEIT_API_BASE = "https://attended-journalism-scene-funny.trycloudflare.com";
