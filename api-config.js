@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://pat-regularly-sol-encouraged.trycloudflare.com";
+window.FACEIT_API_BASE = "https://modified-directories-vampire-paul.trycloudflare.com";
