@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://evaluate-markers-impressed-nsw.trycloudflare.com";
+window.FACEIT_API_BASE = "https://hair-knew-though-archive.trycloudflare.com";
