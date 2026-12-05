@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://borough-programming-ecological-biblical.trycloudflare.com";
+window.FACEIT_API_BASE = "https://inter-compaq-firmware-beds.trycloudflare.com";
