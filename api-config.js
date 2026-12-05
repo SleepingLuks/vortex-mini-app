@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://algorithms-wooden-dining-briefing.trycloudflare.com";
+window.FACEIT_API_BASE = "https://beast-clock-agricultural-recommends.trycloudflare.com";
