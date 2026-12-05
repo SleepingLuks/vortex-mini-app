@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://routing-com-cottage-five.trycloudflare.com";
+window.FACEIT_API_BASE = "https://efforts-genre-fri-myself.trycloudflare.com";
