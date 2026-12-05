@@ -847,7 +847,7 @@
           const rank = rating.rank || {};
 
           const p = {
-            nickname: player.bs_nickname || player.display_name || player.username || "Игрок",
+            nickname: player.bs_nickname || "Игрок",
             faceit_id: player.bs_id,
             elo: rating.elo ?? 1000,
             wins: stats.wins ?? 0,
@@ -859,7 +859,7 @@
           };
 
           $("player-name").textContent = p.nickname;
-          $("player-id").textContent = p.faceit_id ? "BS ID: " + p.faceit_id : "";
+          $("player-id").textContent = p.faceit_id ? "BS ID: " + p.faceit_id : "Профиль Block Strike не привязан";
           $("faceit-id").textContent = "PLAYER";
           $("wins").textContent = p.wins;
           $("winrate").textContent = p.win_rate + "%";
