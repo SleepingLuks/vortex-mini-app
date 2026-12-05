@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://superior-worldwide-burton-existence.trycloudflare.com";
+window.FACEIT_API_BASE = "https://solid-refrigerator-aids-celebrate.trycloudflare.com";
