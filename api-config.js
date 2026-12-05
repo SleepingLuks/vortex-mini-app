@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://dragon-objectives-citizens-soft.trycloudflare.com";
+window.FACEIT_API_BASE = "https://mph-geology-model-roman.trycloudflare.com";
