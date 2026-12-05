@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://albums-propecia-triangle-carrying.trycloudflare.com";
+window.FACEIT_API_BASE = "https://thriller-thing-gba-challenged.trycloudflare.com";
