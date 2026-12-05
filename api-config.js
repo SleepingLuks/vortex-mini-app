@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://retrieved-competition-expansion-detail.trycloudflare.com";
+window.FACEIT_API_BASE = "https://talks-authority-sticks-that.trycloudflare.com";
