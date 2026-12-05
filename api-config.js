@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://fabric-scanned-corn-ships.trycloudflare.com";
+window.FACEIT_API_BASE = "https://extended-give-premises-email.trycloudflare.com";
