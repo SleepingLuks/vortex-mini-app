@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://existed-word-impose-implementation.trycloudflare.com";
+window.FACEIT_API_BASE = "https://albums-propecia-triangle-carrying.trycloudflare.com";
