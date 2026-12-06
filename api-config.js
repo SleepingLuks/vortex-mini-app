@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://against-tamil-knowledge-freelance.trycloudflare.com";
+window.FACEIT_API_BASE = "https://spin-wonder-power-past.trycloudflare.com";
