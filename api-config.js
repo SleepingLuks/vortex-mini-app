@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://varies-journey-potentially-cycling.trycloudflare.com";
+window.FACEIT_API_BASE = "https://self-controversial-sight-gate.trycloudflare.com";
