@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://helping-boulevard-recognized-thorough.trycloudflare.com";
+window.FACEIT_API_BASE = "https://drops-consumption-lens-sim.trycloudflare.com";
