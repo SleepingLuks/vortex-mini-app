@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://golf-heights-giant-medicare.trycloudflare.com";
+window.FACEIT_API_BASE = "https://resolved-turned-chemistry-likewise.trycloudflare.com";
