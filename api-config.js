@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://comparison-appointed-aggregate-tear.trycloudflare.com";
+window.FACEIT_API_BASE = "https://helping-boulevard-recognized-thorough.trycloudflare.com";
