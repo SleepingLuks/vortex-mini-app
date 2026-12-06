@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://self-controversial-sight-gate.trycloudflare.com";
+window.FACEIT_API_BASE = "https://describing-favorite-package-sail.trycloudflare.com";
