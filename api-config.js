@@ -1,1 +1,1 @@
-window.FACEIT_API_BASE = "https://expected-increasing-foods-guards.trycloudflare.com";
+window.FACEIT_API_BASE = "https://bunny-void-tap-tucson.trycloudflare.com";
